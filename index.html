@@ -63,48 +63,55 @@
 			a:hover { color: var(--accent-red); }
 
 			#intro {
-					    position: relative;
-					    height: 100vh; min-height: 550px;
-					    background: linear-gradient(180deg, rgba(15, 25, 35, 0.45) 0%, rgba(15, 25, 35, 0.95) 100%),
-					                url('images/bg.jpg') center/cover no-repeat;
-					    background-attachment: fixed;
-					    display: flex; flex-direction: column; align-items: center; justify-content: center;
-					    text-align: center; padding: 0 20px;
-					}
+				position: relative;
+				height: 100vh;
+				min-height: 550px;
+				background: linear-gradient(180deg, rgba(15, 25, 35, 0.45) 0%, rgba(15, 25, 35, 0.95) 100%),
+				            url('images/bg.jpg') center/cover no-repeat;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				text-align: center;
+				padding: 0 24px;
+			}
 			@media (min-width: 901px) {
-  		  	#intro {
-       				 	background-attachment: fixed;
-   	 				}
-					}
+				#intro {
+					background-attachment: fixed;
+				}
+			}
 			#intro h1 {
-				font-size: clamp(42px, 7vw, 84px);
-				font-weight: 900; letter-spacing: 6px;
-				margin: 0 0 10px 0; color: #fff;
+				font-size: clamp(38px, 7vw, 84px);
+				font-weight: 900;
+				letter-spacing: 4px;
+				margin: 0 0 10px 0;
+				color: #fff;
 				text-shadow: 0 4px 20px rgba(0,0,0,0.85);
 			}
 			#intro p {
 				font-family: var(--font-sub);
-				font-size: clamp(16px, 2.2vw, 22px);
+				font-size: clamp(15px, 2.2vw, 22px);
 				font-weight: 600;
 				color: var(--text-dim);
-				max-width: 680px; line-height: 1.6; margin: 0 0 35px 0;
+				max-width: 680px;
+				line-height: 1.6;
+				margin: 0 0 35px 0;
 			}
 			.btn-explore {
-				display: inline-block; background-color: var(--accent-red);
-				color: #fff !important; font-size: 16px; padding: 16px 38px;
-				border-radius: 4px; border: 2px solid var(--accent-red);
+				display: inline-block;
+				background-color: var(--accent-red);
+				color: #fff !important;
+				font-size: 16px;
+				padding: 16px 38px;
+				border-radius: 4px;
+				border: 2px solid var(--accent-red);
 				box-shadow: 0 4px 18px rgba(255, 70, 85, 0.45);
 			}
 			.btn-explore:hover {
-				background-color: transparent; color: var(--accent-red) !important;
+				background-color: transparent;
+				color: var(--accent-red) !important;
 				transform: translateY(-3px);
 			}
-
-			#header {
-				background-color: var(--bg-header); padding: 16px 20px;
-				text-align: center; border-bottom: 2px solid var(--accent-red);
-			}
-			#header .logo { font-size: 22px; font-weight: 900; letter-spacing: 3px; }
 
 			#nav {
 				background-color: #141b22;
@@ -113,7 +120,9 @@
 				justify-content: space-between;
 				align-items: center;
 				border-bottom: 1px solid var(--border-color);
-				position: sticky; top: 0; z-index: 1000;
+				position: sticky;
+				top: 0;
+				z-index: 1000;
 				height: 62px;
 			}
 
@@ -283,6 +292,23 @@
 				.summary-features { grid-template-columns: 1fr; }
 			}
 			@media (max-width: 700px) {
+				#intro {
+					padding: 0 24px;
+					min-height: 100svh;
+				}
+				#intro h1 {
+					font-size: clamp(30px, 8vw, 42px);
+					letter-spacing: 2px;
+				}
+				#intro p {
+					font-size: 14px;
+					line-height: 1.6;
+					margin-bottom: 25px;
+				}
+				.btn-explore {
+					padding: 12px 28px;
+					font-size: 14px;
+				}
 				#nav {
 					flex-direction: column;
 					height: auto;
@@ -304,10 +330,6 @@
 			<p>Cổng tra cứu hệ thống chiến thuật 5v5: Hồ sơ toàn bộ 30 Đặc vụ, 19 loại vũ khí cùng hệ thống 13 bản đồ thi đấu.</p>
 			<a href="#main" class="btn-explore">Khám Phá Ngay &darr;</a>
 		</div>
-
-		<header id="header">
-			<a href="index.html" class="logo">Tactical Shooter Database</a>
-		</header>
 
 		<nav id="nav">
 			<a href="index.html" class="nav-brand">
