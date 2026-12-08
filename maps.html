@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Bản Đồ - Valorant Maps</title>
+    
+    <link rel="icon" type="image/png" href="images/logo.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700;900&family=Rajdhani:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
+
+    <style>
+        :root {
+            --bg-main: #0f1923;
+            --bg-card: #162029;
+            --bg-header: #1f2731;
+            --accent-red: #ff4655;
+            --accent-glow: rgba(255, 70, 85, 0.45);
+            --text-light: #ece8e1;
+            --text-dim: #9aa4af;
+            --border-color: #283442;
+
+            /* Khai báo hệ thống Font chữ */
+            --font-title: 'Oswald', sans-serif;
+            --font-sub: 'Rajdhani', sans-serif;
+            --font-body: 'Roboto', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        /* TÙY BIẾN THANH CUỘN (SCROLLBAR) PHONG CÁCH VALORANT ĐỒNG BỘ */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b1117;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #283442;
+            border-radius: 5px;
+            border: 2px solid #0b1117;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-red);
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-main);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .flag-new, .map-body h3, .map-badge, .hero-tag {
+            font-family: var(--font-title);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+        a:hover {
+            color: var(--accent-red);
+        }
+
+        /* 1. NAVBAR ĐỒNG BỘ CÓ LOGO TRÁI VÀ MENU PHẢI */
+        #nav {
+            background-color: #141b22;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: 62px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .nav-logo-img {
+            height: 36px;
+            width: auto;
+            max-width: 120px;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.25s ease;
+        }
+
+        .nav-brand:hover .nav-logo-img {
+            transform: scale(1.08);
+        }
+
+        .brand-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-brand-text {
+            font-family: var(--font-title);
+            font-size: 20px;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1;
+            letter-spacing: 1px;
+        }
+
+        .nav-brand-text span {
+            color: var(--accent-red);
+        }
+
+        .nav-brand-sub {
+            font-family: var(--font-sub);
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            color: var(--text-dim);
+            margin-top: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 24px;
+        }
+
+        .nav-links li a {
+            font-family: var(--font-sub);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 16px;
+            letter-spacing: 2px;
+            padding: 6px 4px;
+            display: block;
+        }
+
+        .nav-links li.active a {
+            color: var(--accent-red);
+            border-bottom: 2px solid var(--accent-red);
+        }
+
+        /* 2. HERO BANNER KIỂU MASSIVE */
+        .maps-hero {
+            position: relative;
+            padding: 45px 20px 35px 20px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(31, 39, 49, 0.6) 0%, rgba(15, 25, 35, 1) 100%);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .hero-tag {
+            display: inline-block;
+            background-color: rgba(255, 70, 85, 0.15);
+            color: var(--accent-red);
+            border: 1px solid var(--accent-red);
+            padding: 5px 12px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            border-radius: 3px;
+            margin-bottom: 12px;
+        }
+        .maps-hero h1 {
+            font-size: clamp(32px, 6vw, 56px);
+            font-weight: 900;
+            letter-spacing: 3px;
+            margin: 0 0 10px 0;
+            color: #fff;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+        }
+        .maps-hero p {
+            color: var(--text-dim);
+            font-size: 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* 3. NỘI DUNG CONTAINER CHÍNH */
+        .container {
+            width: 90%;
+            max-width: 1240px;
+            margin: 30px auto;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--bg-card);
+            color: var(--text-light);
+            padding: 10px 18px;
+            border: 1px solid var(--border-color);
+            font-family: var(--font-sub);
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            transition: all 0.25s ease;
+        }
+        .btn-back:hover {
+            background-color: var(--accent-red);
+            border-color: var(--accent-red);
+            color: #ffffff;
+            box-shadow: 0 4px 12px var(--accent-glow);
+            transform: translateX(-3px);
+        }
+
+        h2 {
+            border-left: 5px solid var(--accent-red);
+            padding: 12px 14px;
+            margin-top: 20px;
+            margin-bottom: 22px;
+            background-color: var(--bg-header);
+            font-size: 22px;
+            scroll-margin-top: 75px;
+        }
+        h2 small {
+            display: block;
+            font-family: var(--font-sub);
+            font-size: 14px;
+            color: var(--text-dim);
+            text-transform: none;
+            letter-spacing: 0.5px;
+            margin-top: 4px;
+        }
+
+        /* KHUNG SPOTLIGHT BẢN ĐỒ */
+        .spotlight {
+            display: flex;
+            flex-wrap: wrap;
+            background-color: var(--bg-card);
+            border: 2px solid var(--accent-red);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 45px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+            transition: opacity 0.2s ease;
+        }
+        .spotlight-media {
+            position: relative;
+            flex: 1 1 480px;
+            min-height: 340px;
+            background-color: #2b3543;
+            overflow: hidden;
+        }
+        .spotlight-media img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .spotlight:hover .spotlight-media img {
+            transform: scale(1.03);
+        }
+        .spotlight-body {
+            flex: 1 1 380px;
+            padding: 28px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .flag-new {
+            display: inline-block;
+            background-color: var(--accent-red);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 3px;
+            align-self: flex-start;
+        }
+        .spotlight-body h3 {
+            margin: 12px 0 6px 0;
+            font-size: 38px;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+        .spotlight-body .loc {
+            color: var(--text-dim);
+            margin: 0 0 14px 0;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .spotlight-body .desc {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin: 0 0 18px 0;
+            font-size: 15px;
+        }
+
+        .spec-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .spec {
+            background-color: var(--bg-header);
+            border: 1px solid var(--border-color);
+            border-left: 3px solid var(--accent-red);
+            padding: 10px 14px;
+            font-size: 14px;
+            border-radius: 4px;
+        }
+        .spec b {
+            display: block;
+            font-family: var(--font-sub);
+            font-size: 12px;
+            color: var(--accent-red);
+            letter-spacing: 1px;
+            margin-bottom: 2px;
+        }
+        .spec span {
+            font-weight: bold;
+            color: var(--text-light);
+        }
+
+        .tip-box {
+            background-color: var(--bg-header);
+            border: 1px dashed var(--accent-red);
+            padding: 14px 16px;
+            border-radius: 4px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .tip-box strong {
+            color: var(--accent-red);
+            font-family: var(--font-sub);
+            font-size: 14px;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* LƯỚI CARD 13 BẢN ĐỒ */
+        .map-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-bottom: 45px;
+        }
+        .map-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        .map-card:hover {
+            border-color: var(--accent-red);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.55);
+        }
+        .map-card.active-card {
+            border: 2px solid var(--accent-red);
+            box-shadow: 0 0 16px var(--accent-glow);
+        }
+
+        .map-media {
+            position: relative;
+            height: 195px;
+            overflow: hidden;
+            background-color: #2b3543;
+        }
+        .map-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+        .map-card:hover .map-media img {
+            transform: scale(1.06);
+        }
+        .map-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: rgba(15, 25, 35, 0.88);
+            color: var(--accent-red);
+            border: 1px solid var(--accent-red);
+            padding: 3px 8px;
+            font-size: 12px;
+            border-radius: 3px;
+        }
+        .click-tag {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background-color: var(--accent-red);
+            color: #fff;
+            font-family: var(--font-sub);
+            font-size: 11px;
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 3px;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+        .map-card:hover .click-tag {
+            opacity: 1;
+        }
+
+        .map-body {
+            padding: 18px;
+            flex: 1;
+        }
+        .map-body h3 {
+            margin: 0 0 8px 0;
+            color: #fff;
+            font-size: 22px;
+            letter-spacing: 1px;
+        }
+        .map-body p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            background-color: var(--bg-header);
+            margin-top: 60px;
+            font-size: 14px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-dim);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .map-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 18px;
+            }
+            .container {
+                width: 94%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #nav {
+                flex-direction: column;
+                height: auto;
+                padding: 12px 10px;
+                gap: 12px;
+            }
+            .top-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .spotlight-media {
+                min-height: 250px;
+            }
+            .spotlight-body {
+                padding: 20px;
+            }
+            .spotlight-body h3 {
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .nav-links {
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav-links li a {
+                font-size: 13px;
+                letter-spacing: 1px;
+            }
+            .maps-hero h1 {
+                font-size: 28px;
+            }
+            .map-grid {
+                grid-template-columns: 1fr;
+            }
+            .spec-row {
+                grid-template-columns: 1fr;
+            }
+            .map-media {
+                height: 175px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- THANH NAVBAR ĐỒNG BỘ LOGO VÀ DÒNG CHỮ -->
+    <nav id="nav">
+        <a href="index.html" class="nav-brand">
+            <img src="images/logo.png" alt="Valorant Logo" class="nav-logo-img">
+            <div class="brand-info">
+                <span class="nav-brand-text">VALORANT<span>.DB</span></span>
+                <small class="nav-brand-sub">TACTICAL SHOOTER DATABASE</small>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Trang Chủ</a></li>
+            <li><a href="about.html">Giới Thiệu</a></li>
+            <li><a href="agents.html">Đặc Vụ</a></li>
+            <li><a href="weapons.html">Vũ Khí</a></li>
+            <li class="active"><a href="maps.html">Bản Đồ</a></li>
+        </ul>
+    </nav>
+
+    <!-- BANNER HERO -->
+    <header class="maps-hero">
+        <span class="hero-tag">Tactical Battlefield Registry</span>
+        <h1>Hệ Thống 13 Bản Đồ</h1>
+        <p>Phân tích địa hình chiến trường, cơ chế cửa cơ học, cổng dịch chuyển tức thời và mẹo kiểm soát góc kê các khu vực đặt Spike.</p>
+    </header>
+
+    <div class="container">
+        <div class="top-bar">
+            <a href="index.html" class="btn-back">&larr; Quay lại Trang Chủ</a>
+        </div>
+
+        <!-- KHUNG SPOTLIGHT Ở TRÊN ĐẦU (MẶC ĐỊNH LÀ SUMMIT) -->
+        <section id="spotlight-section">
+            <h2 id="spotlight-heading">
+                Thông Tin Chi Tiết Bản Đồ
+                <small>Mặc định hiển thị bản đồ mới nhất (Summit) &mdash; Bấm vào thẻ bên dưới để cập nhật thông tin</small>
+            </h2>
+
+            <div class="spotlight" id="spotlight-box">
+                <div class="spotlight-media">
+                    <img id="sp-img" src="maps/summit.jpg" alt="Bản đồ Summit">
+                </div>
+                <div class="spotlight-body">
+                    <span class="flag-new" id="sp-flag">Bản đồ mới nhất &bull; #01</span>
+                    <h3 id="sp-name">Summit</h3>
+                    <p class="loc" id="sp-loc">Địa điểm: Trương Gia Giới, Hồ Nam, Trung Quốc</p>
+                    <p class="desc" id="sp-desc">
+                        Tọa lạc trên đỉnh núi cao hiểm trở, Summit là học viện huấn luyện Radiant hiện đại bậc nhất của Valorant. Địa hình dốc nhiều tầng kết hợp tầm nhìn dài xen kẽ các góc hẹp tạo ra những pha giao tranh đòi hỏi kỹ năng kiểm soát độ cao.
+                    </p>
+                    <div class="spec-row">
+                        <div class="spec"><b>Khu đặt Spike</b><span id="sp-site">2 Site (A, B)</span></div>
+                        <div class="spec"><b>Cấu trúc làn</b><span id="sp-lane">3 làn chính</span></div>
+                        <div class="spec"><b>Cơ chế đặc trưng</b><span id="sp-mech">3 tường rơi + công tắc</span></div>
+                        <div class="spec"><b>Trạng thái</b><span id="sp-rot">Đang trong vòng xoay</span></div>
+                    </div>
+                    <div class="tip-box">
+                        <strong>Mẹo tác chiến</strong>
+                        <span id="sp-tip">Có 3 tường rơi ở A, B và Mid. Bắn vào công tắc để thả tường chặn đường xoay tua của địch, nhưng lưu ý nó cũng có thể chặn luôn đường rút lui của bạn.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DANH SÁCH 13 BẢN ĐỒ -->
+        <section>
+            <h2>Danh Sách Toàn Bộ 13 Bản Đồ<small>Bấm chọn một bản đồ bất kỳ để xem thông số chi tiết ở khung phía trên</small></h2>
+            <div class="map-grid">
+
+                <!-- 1. SUMMIT -->
+                <div class="map-card active-card" onclick="selectMap('summit', this)">
+                    <div class="map-media">
+                        <span class="map-badge">#01</span>
+                        <span class="click-tag">Xem chi tiết &uarr;</span>
+                        <img src="maps/summit.jpg" alt="Summit">
+                    </div>
+                    <div class="map-body">
+                        <h3>Summit</h3>
+                        <p>Đỉnh núi Trương Gia Giới hiểm trở với cơ chế 3 bức tường rơi kích hoạt bằng công tắc.</p>
+                    </div>
+                </div>
+
+                <!-- 2. CORRODE -->
+                <div class="map-card" onclick="selectMap('corrode', this)">
+                    <div class="map-media">
+                        <span class="map-badge">#02</span>
+                        <span class="click-tag">Xem chi tiết &uarr;</span>
+                        <img src="maps/corrode.jpg" alt="Corrode">
+                    </div>
+                    <div class="map-body">
+                        <h3>Corrode</h3>
+                        <p>Thị trấn lâu đài cổ của Pháp bị cải tạo thành mỏ muối radianite với 3 làn đường hẹp.</p>
+                    </div>
+                </div>
+
+                <!-- 3. ABYSS -->
+                <div class="map-card" onclick="selectMap('abyss', this)">
+                    <div class="map-media">
+                        <span class="map-badge">#03</span>
+                        <span class="click-tag">Xem chi tiết &uarr;</span>
+                        <img src="maps/abyss.jpg" alt="Abyss">
+                    </div>
+                    <div class="map-body">
+                        <h3>Abyss</h3>
+                        <p>Thành phố ngầm trong hẻm núi không có tường chắn ở rìa, có thể rơi xuống vực sâu.</p>
+                    </div>
+                </div>
+
+                <!-- 4. SUNSET -->
+                <div class="map-card" onclick="selectMap('sunset', this)">
+                    <div class="map-media">
+                        <span class="map-badge">#04</span>
+                        <span class="click-tag">Xem chi tiết &uarr;</span>
+                        <img src="maps/sunset.jpg" alt="Sunset">
+                    </div>
+                    <div class="map-body">
+                        <h3>Sunset</h3>
+                        <p>Bối cảnh Los Angeles với cấu trúc 3 làn truyền thống, giao tranh gắt gao ở khu vực Mid.</p>
+                    </div>
+                </div>
+
+                <!-- 5. LOTUS -->
+                <div class="map-card" onclick="selectMap('lotus', this)">
+                    <div class="map-media">
+                        <span class="map-badge">#05</span>
+                        <span class="click-tag">Xem chi tiết &uarr;</span>
+                        <img src="maps/lotus.jpg" alt="Lotus">
+                    </div>
+                    <div class="map-body">
+                        <h3>Lotus</h3>
+                        <p>Đền thờ cổ đại Ấn Độ sở hữu tới 3 khu đặt Spike (A, B, C) và cửa đá xoay 3 hướng.</p>
+                    </div>
+                </div>
+
+                <!-- 6. PEARL -->
+                <div class="map-card" onclick="selectMap('pearl', this)">
+                    <div class="map-media">
+                        <span class="map-badge">#06</span>
+                        <span class="click-tag">Xem chi tiết &uarr;</span>
+                        <img src="maps/pearl.jpg" alt="Pearl">
+                    </div>
+                    <div class="map-body">
+                        <h3>Pearl</h3>
+                        <p>Thành phố dưới đáy biển Bồ Đào Nha, bản đồ thuần đấu súng không có cơ chế động.</p>
+                    </div>
+                </div>
+
+                <!-- 7. FRACTURE -->
+                <div class="map-card" onclick="selectMap('fracture', this)">
+                    <div class="map-media">
+                        <span class="map-badge">#07</span>
+                        <span class="click-tag">Xem chi tiết &uarr;</span>
+                        <img src="maps/fracture.jpg" alt="Fracture">
+                    </div>
+                    <div class="map-body">
+                        <h3>Fracture</h3>
+                        <p>Cơ sở nghiên cứu hình chữ H, nơi phe Phòng Thủ xuất phát ở giữa và bị kẹp từ hai đầu.</p>
+                    </div>
+                </div>
+
+                <!-- 8. BREEZE -->
+                <div class="map-card" onclick="selectMap('breeze', this)">
+                    <div class="map-media">
+                        <span class="map-badge">#08</span>
+                        <span class="click-tag">Xem chi tiết &uarr;</span>
+                        <img src="maps/breeze.jpg" alt="Breeze">
+                    </div>
+                    <div class="map-body">
+                        <h3>Breeze</h3>
+                        <p>Đảo nhiệt đới tại Tam Giác Bermuda với không gian cực rộng, thiên về đọ súng tầm xa.</p>
+                    </div>
+                </div>
+
+                <!-- 9. ICEBOX -->
+                <div class="map-card" onclick="selectMap('icebox', this)">
+                    <div class="map-media">
+                        <span class="map-badge">#09</span>
+                        <span class="click-tag">Xem chi tiết &uarr;</span>
+                        <img src="maps/icebox.jpg" alt="Icebox">
+                    </div>
+                    <div class="map-body">
+                        <h3>Icebox</h3>
+                        <p>Căn cứ vùng cực băng giá với hệ thống dây trượt zipline và các container xếp chồng.</p>
+                    </div>
+                </div>
+
+                <!-- 10. ASCENT -->
+                <div class="map-card" onclick="selectMap('ascent', this)">
+                    <div class="map-media">
+                        <span class="map-badge">#10</span>
+                        <span class="click-tag">Xem chi tiết &uarr;</span>
+                        <img src="maps/ascent.jpg" alt="Ascent">
+                    </div>
+                    <div class="map-body">
+                        <h3>Ascent</h3>
+                        <p>Sân Mid rộng lớn tại Venice (Ý) cùng 2 cửa chắn điện tử đóng/mở bằng công tắc.</p>
+                    </div>
+                </div>
+
+                <!-- 11. SPLIT -->
+                <div class="map-card" onclick="selectMap('split', this)">
+                    <div class="map-media">
+                        <span class="map-badge">#11</span>
+                        <span class="click-tag">Xem chi tiết &uarr;</span>
+                        <img src="maps/split.jpg" alt="Split">
+                    </div>
+                    <div class="map-body">
+                        <h3>Split</h3>
+                        <p>Đô thị Tokyo nhiều tầng cao thấp kết hợp dây trượt (rope) ở khu vực thông gió Mid.</p>
+                    </div>
+                </div>
+
+                <!-- 12. HAVEN -->
+                <div class="map-card" onclick="selectMap('haven', this)">
+                    <div class="map-media">
+                        <span class="map-badge">#12</span>
+                        <span class="click-tag">Xem chi tiết &uarr;</span>
+                        <img src="maps/haven.jpg" alt="Haven">
+                    </div>
+                    <div class="map-body">
+                        <h3>Haven</h3>
+                        <p>Bản đồ kinh điển tại Bhutan với 3 khu vực đặt Spike (A, B, C) chia nhỏ đội hình thủ.</p>
+                    </div>
+                </div>
+
+                <!-- 13. BIND -->
+                <div class="map-card" onclick="selectMap('bind', this)">
+                    <div class="map-media">
+                        <span class="map-badge">#13</span>
+                        <span class="click-tag">Xem chi tiết &uarr;</span>
+                        <img src="maps/bind.jpg" alt="Bind">
+                    </div>
+                    <div class="map-body">
+                        <h3>Bind</h3>
+                        <p>Bản đồ không có khu vực Mid, nổi bật với 2 cổng dịch chuyển một chiều tốc độ cao.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Bài tập thực hành môn Lập Trình Web &bull; Valorant Tactical Maps Registry</p>
+    </footer>
+
+    <!-- JAVASCRIPT XỬ LÝ ĐỔI SPOTLIGHT & TỰ ĐỘNG CUỘN LÊN ĐẦU TRANG -->
+    <script>
+        const mapsData = {
+            summit: {
+                flag: "Bản đồ mới nhất • #01", name: "Summit", img: "maps/summit.jpg",
+                loc: "Địa điểm: Trương Gia Giới, Hồ Nam, Trung Quốc",
+                desc: "Tọa lạc trên đỉnh núi cao hiểm trở, Summit là học viện huấn luyện Radiant hiện đại bậc nhất của Valorant. Địa hình dốc nhiều tầng kết hợp tầm nhìn dài xen kẽ các góc hẹp tạo ra những pha giao tranh đòi hỏi kỹ năng kiểm soát độ cao.",
+                site: "2 Site (A, B)", lane: "3 làn chính", mech: "3 tường rơi + công tắc", rot: "Đang trong vòng xoay",
+                tip: "Có 3 tường rơi ở A, B và Mid. Bắn vào công tắc để thả tường chặn đường xoay tua của địch, nhưng lưu ý nó cũng có thể chặn luôn đường rút lui của bạn."
+            },
+            corrode: {
+                flag: "Bản đồ #02 • Ra mắt 2026", name: "Corrode", img: "maps/corrode.jpg",
+                loc: "Địa điểm: Mont-Saint-Michel, Pháp",
+                desc: "Lấy bối cảnh một thị trấn lâu đài cổ của Pháp bị cải tạo thành cơ sở khai thác muối radianite. Người chơi di chuyển qua những con phố trung cổ hẹp, tận dụng máy móc công nghiệp và các bức tường muối bị ăn mòn.",
+                site: "2 Site (A, B)", lane: "3 làn chặt", mech: "Không có gimmick", rot: "Đang trong vòng xoay",
+                tip: "Ba làn rất hẹp và ít đường vòng. Flash và drone do thám có giá trị cực cao vì đối phương hầu như không có khoảng trống để né."
+            },
+            abyss: {
+                flag: "Bản đồ #03 • Ra mắt 2024", name: "Abyss", img: "maps/abyss.jpg",
+                loc: "Địa điểm: Jan Mayen, Na Uy",
+                desc: "Thành phố ngầm ẩn sâu trong hẻm núi, là bản đồ duy nhất không có tường rào bảo vệ ở rìa ngoài. Khu vực Mid phân nhánh và nhiều tầng cao tạo ra các pha nhảy tắt đầy rủi ro.",
+                site: "2 Site (A, B)", lane: "3 làn, Mid phân nhánh", mech: "Vực sâu không tường chắn", rot: "Đang trong vòng xoay",
+                tip: "Rìa bản đồ không có lan can — bị đẩy hoặc nhảy hụt ra khỏi mép là rơi xuống vực ngay lập tức. Hãy cẩn thận khi lùi giao tranh."
+            },
+            sunset: {
+                flag: "Bản đồ #04 • Ra mắt 2023", name: "Sunset", img: "maps/sunset.jpg",
+                loc: "Địa điểm: Los Angeles, Mỹ",
+                desc: "Bản đồ ba làn truyền thống lấy bối cảnh thành phố Los Angeles với khu trung tâm chật hẹp, nhịp độ nhanh và thiên về các pha đọ súng tầm gần đến tầm trung.",
+                site: "2 Site (A, B)", lane: "3 làn truyền thống", mech: "Cửa cơ học ở Mid", rot: "Đang trong vòng xoay",
+                tip: "Khu vực Mid có nhiều góc khuất tầm gần, kiểm soát được Mid sẽ giúp phe tấn công dễ dàng kẹp vào cả hai khu đặt Spike."
+            },
+            lotus: {
+                flag: "Bản đồ #05 • Nhóm 3 Site", name: "Lotus", img: "maps/lotus.jpg",
+                loc: "Địa điểm: Ahmedabad, Ấn Độ",
+                desc: "Lấy cảm hứng từ kiến trúc đền đài Ấn Độ cổ đại, Lotus là bản đồ 3 site thứ hai trong game với cấu trúc vòng tròn độc đáo và hai cánh cửa đá xoay do người chơi điều khiển.",
+                site: "3 Site (A, B, C)", lane: "3 làn + lối cửa xoay", mech: "Cửa đá xoay 3 hướng", rot: "Đang trong vòng xoay",
+                tip: "Cửa đá xoay phát ra tiếng động lớn khi kích hoạt. Học cách dùng cửa xoay để cắt đường đảo cánh (rotate) của đối phương là chìa khóa chiến thắng."
+            },
+            pearl: {
+                flag: "Bản đồ #06 • Thuần đấu súng", name: "Pearl", img: "maps/pearl.jpg",
+                loc: "Địa điểm: Lisbon, Bồ Đào Nha",
+                desc: "Thành phố dưới đáy biển đầu tiên của Valorant. Toàn bộ lối đi đều do địa hình quyết định, hoàn toàn không có cửa cơ học, dây trượt hay cổng dịch chuyển.",
+                site: "2 Site (A, B)", lane: "3 làn (Mid nhiều ngách)", mech: "Không có cơ chế động", rot: "Tạm xếp ngoài",
+                tip: "Không có cơ chế phụ để dựa dẫm: đội chiến thắng là đội kiểm soát góc kê, đổi mạng (trade kill) và che khói tốt hơn ở đường B Long."
+            },
+            fracture: {
+                flag: "Bản đồ #07 • Địa hình chữ H", name: "Fracture", img: "maps/fracture.jpg",
+                loc: "Địa điểm: Nevada, Mỹ",
+                desc: "Cơ sở nghiên cứu bị chia cắt theo hình chữ H — thiết kế đối xứng ngược độc nhất vô nhị, nơi phe Phòng Thủ xuất phát ngay giữa bản đồ và bị phe Tấn Công bao vây từ hai đầu.",
+                site: "2 Site (A, B)", lane: "Dạng chữ H (4 hướng vào)", mech: "2 đường cáp trượt dài", rot: "Tạm xếp ngoài",
+                tip: "Phe thủ đứng ngay giữa bản đồ nên đảo cánh rất nhanh, nhưng bắt buộc phải đẩy ra lấy thông tin sớm nếu không muốn bị kẹp từ 2 phía."
+            },
+            breeze: {
+                flag: "Bản đồ #08 • Không gian mở", name: "Breeze", img: "maps/breeze.jpg",
+                loc: "Địa điểm: Đảo nhiệt đới, Tam Giác Bermuda",
+                desc: "Hòn đảo nhiệt đới hoang sơ với không gian cực kỳ rộng lớn, tầm nhìn xa và nhiều vị trí thuận lợi cho súng bắn tỉa Operator.",
+                site: "2 Site (A, B)", lane: "3 làn rộng", mech: "Máng trượt + Cửa sập cơ học", rot: "Tạm xếp ngoài",
+                tip: "Đặc vụ tạo tường khói dài (như Viper, Harbor) là bắt buộc: nếu không che tầm nhìn, mọi đường tiến vào site đều bị súng ngắm khóa chặt."
+            },
+            icebox: {
+                flag: "Bản đồ #09 • Đa tầng", name: "Icebox", img: "maps/icebox.jpg",
+                loc: "Địa điểm: Căn cứ vùng cực, Nga",
+                desc: "Bản đồ nhiều tầng bậc nhất game với các thùng container xếp chồng lên nhau. Khu vực đặt Spike A là một nhà kho khổng lồ có dây trượt ngang trên cao.",
+                site: "2 Site (A, B)", lane: "3 làn nhiều độ cao", mech: "Dây trượt Zipline + Thang dây", rot: "Tạm xếp ngoài",
+                tip: "Luôn kê tâm lên các vị trí trên cao (nóc container, dây trượt) trước khi tiến vào site vì đối phương rất hay đứng ở góc lệch độ cao."
+            },
+            ascent: {
+                flag: "Bản đồ #10 • Kinh điển", name: "Ascent", img: "maps/ascent.jpg",
+                loc: "Địa điểm: Venice, Ý",
+                desc: "Sân Mid cực rộng là điểm nóng tranh chấp của cả bản đồ. Hai khu đặt Spike A và B đều được trang bị cửa chắn điện tử có thể đóng sập xuống để câu giờ.",
+                site: "2 Site (A, B)", lane: "3 làn chuẩn mực", mech: "2 cửa chắn điện đóng/mở", rot: "Tạm xếp ngoài",
+                tip: "Công tắc đóng cửa nằm ngay trong site. Đóng cửa đúng lúc sẽ chặn đứng đường rút lui hoặc làm chậm pha tràn vào của đối phương."
+            },
+            split: {
+                flag: "Bản đồ #11 • Đô thị nhiều tầng", name: "Split", img: "maps/split.jpg",
+                loc: "Địa điểm: Tokyo, Nhật Bản",
+                desc: "Thiết kế đô thị nhiều tầng với hai khu vực đặt Spike nằm thấp hơn các tòa nhà xung quanh. Hệ thống dây trượt ở Mid là tuyến di chuyển huyết mạch của cả hai phe.",
+                site: "2 Site (A, B)", lane: "3 làn chật hẹp", mech: "2 dây thừng leo (Rope)", rot: "Tạm xếp ngoài",
+                tip: "Chiếm được hai khu vực cao điểm (A Tower và B Tower) gần như quyết định toàn bộ khả năng giữ site sau khi đặt Spike."
+            },
+            haven: {
+                flag: "Bản đồ #12 • Nhóm 3 Site", name: "Haven", img: "maps/haven.jpg",
+                loc: "Địa điểm: Phố cổ, Bhutan",
+                desc: "Bản đồ kinh điển nhất của Valorant, có mặt từ ngày đầu phát hành. Ba khu vực đặt Spike A — B — C trải ngang buộc phe phòng thủ luôn phải chia mỏng đội hình.",
+                site: "3 Site (A, B, C)", lane: "3 làn + Cửa sổ Garage", mech: "3 khu vực đặt Spike", rot: "Đang trong vòng xoay",
+                tip: "Phe thủ chỉ có 5 người chia cho 3 site, vì vậy các pha giả vờ đánh (fake) ở một cánh rồi dồn tốc độ sang cánh kia cực kỳ hiệu quả."
+            },
+            bind: {
+                flag: "Bản đồ #13 • Dịch chuyển", name: "Bind", img: "maps/bind.jpg",
+                loc: "Địa điểm: Rabat, Morocco",
+                desc: "Bản đồ hoàn toàn không có khu vực trung tâm (Mid). Hai cánh A và B nối trực tiếp với nhau bằng hai cổng dịch chuyển một chiều tức thời.",
+                site: "2 Site (A, B)", lane: "2 làn (Không có Mid)", mech: "2 cổng dịch chuyển một chiều", rot: "Đang trong vòng xoay",
+                tip: "Cổng dịch chuyển giúp đổi cánh trong tích tắc nhưng phát ra âm thanh rất lớn, hãy ném kỹ năng giả hoặc đi cùng đồng đội khi nhảy cổng."
+            }
+        };
+
+        function selectMap(mapKey, cardElement) {
+            const data = mapsData[mapKey];
+            if (!data) return;
+
+            const spotlightBox = document.getElementById('spotlight-box');
+            spotlightBox.style.opacity = '0.4';
+
+            setTimeout(() => {
+                document.getElementById('sp-flag').textContent = data.flag;
+                document.getElementById('sp-name').textContent = data.name;
+                document.getElementById('sp-img').src = data.img;
+                document.getElementById('sp-img').alt = "Bản đồ " + data.name;
+                document.getElementById('sp-loc').textContent = data.loc;
+                document.getElementById('sp-desc').textContent = data.desc;
+                document.getElementById('sp-site').textContent = data.site;
+                document.getElementById('sp-lane').textContent = data.lane;
+                document.getElementById('sp-mech').textContent = data.mech;
+                document.getElementById('sp-rot').textContent = data.rot;
+                document.getElementById('sp-tip').textContent = data.tip;
+
+                spotlightBox.style.opacity = '1';
+            }, 120);
+
+            document.querySelectorAll('.map-card').forEach(card => card.classList.remove('active-card'));
+            if (cardElement) cardElement.classList.add('active-card');
+
+            document.getElementById('spotlight-section').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    </script>
+</body>
+</html>

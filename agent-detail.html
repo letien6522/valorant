@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ Sơ Chi Tiết Đặc Vụ - Valorant Wiki</title>
+
+    <link rel="icon" type="image/png" href="images/logo.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700;900&family=Rajdhani:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
+
+    <style>
+        :root {
+            --bg-main: #0f1923;
+            --bg-card: #162029;
+            --bg-header: #1f2731;
+            --accent-red: #ff4655;
+            --accent-glow: rgba(255, 70, 85, 0.45);
+            --text-light: #ece8e1;
+            --text-dim: #9aa4af;
+            --border-color: #283442;
+
+            --font-title: 'Oswald', sans-serif;
+            --font-sub: 'Rajdhani', sans-serif;
+            --font-body: 'Roboto', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b1117;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #283442;
+            border-radius: 5px;
+            border: 2px solid #0b1117;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-red);
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-main);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .role-badge, .skill-detail-key, .skill-tab-name, .hero-tag {
+            font-family: var(--font-title);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+        a:hover {
+            color: var(--accent-red);
+        }
+
+        #nav {
+            background-color: #141b22;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: 62px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .nav-logo-img {
+            height: 36px;
+            width: auto;
+            max-width: 120px;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.25s ease;
+        }
+
+        .nav-brand:hover .nav-logo-img {
+            transform: scale(1.08);
+        }
+
+        .brand-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-brand-text {
+            font-family: var(--font-title);
+            font-size: 20px;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1;
+            letter-spacing: 1px;
+        }
+
+        .nav-brand-text span {
+            color: var(--accent-red);
+        }
+
+        .nav-brand-sub {
+            font-family: var(--font-sub);
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            color: var(--text-dim);
+            margin-top: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 24px;
+        }
+
+        .nav-links li a {
+            font-family: var(--font-sub);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 16px;
+            letter-spacing: 2px;
+            padding: 6px 4px;
+            display: block;
+        }
+
+        .nav-links li.active a {
+            color: var(--accent-red);
+            border-bottom: 2px solid var(--accent-red);
+        }
+
+        .detail-hero {
+            position: relative;
+            padding: 40px 20px 30px 20px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(31, 39, 49, 0.6) 0%, rgba(15, 25, 35, 1) 100%);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .hero-tag {
+            display: inline-block;
+            background-color: rgba(255, 70, 85, 0.15);
+            color: var(--accent-red);
+            border: 1px solid var(--accent-red);
+            padding: 5px 12px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            border-radius: 3px;
+            margin-bottom: 10px;
+        }
+        .detail-hero h1 {
+            margin: 0 0 8px 0;
+            font-size: clamp(28px, 5vw, 48px);
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: #fff;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.8);
+        }
+        .detail-hero p {
+            margin: 0;
+            color: var(--text-dim);
+            font-family: var(--font-sub);
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 35px auto 60px auto;
+        }
+        .top-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--bg-card);
+            color: var(--text-light);
+            padding: 10px 20px;
+            border: 1px solid var(--border-color);
+            font-family: var(--font-sub);
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            transition: all 0.25s ease;
+        }
+        .btn-back:hover {
+            background-color: var(--accent-red);
+            border-color: var(--accent-red);
+            color: #ffffff;
+            box-shadow: 0 4px 12px var(--accent-glow);
+            transform: translateX(-3px);
+        }
+        .quick-select-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .quick-select-wrap label {
+            font-family: var(--font-sub);
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-dim);
+            text-transform: uppercase;
+        }
+        .quick-select {
+            background-color: var(--bg-card);
+            color: var(--text-light);
+            border: 1px solid var(--border-color);
+            padding: 10px 16px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: var(--font-body);
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.25s ease;
+        }
+        .quick-select:focus {
+            border-color: var(--accent-red);
+        }
+
+        .profile-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--accent-red);
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+        }
+        .detail-img-box {
+            width: 280px;
+            flex-shrink: 0;
+        }
+        .detail-img {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            object-position: top center;
+            border-radius: 6px;
+            border: 2px solid var(--border-color);
+            background: linear-gradient(180deg, #1f2b38 0%, #111a22 100%);
+            display: block;
+            transition: border-color 0.3s ease;
+        }
+        .profile-box:hover .detail-img {
+            border-color: var(--accent-red);
+        }
+        .detail-info {
+            flex: 1;
+            min-width: 280px;
+        }
+        .profile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .profile-header h2 {
+            color: #fff;
+            font-size: clamp(32px, 4vw, 44px);
+            margin: 0;
+            letter-spacing: 2px;
+        }
+        .role-badge {
+            background-color: rgba(255, 70, 85, 0.12);
+            color: var(--accent-red);
+            border: 1px solid var(--accent-red);
+            padding: 6px 16px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 4px;
+            letter-spacing: 1px;
+        }
+        .info-grid {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .info-item {
+            background-color: var(--bg-main);
+            padding: 14px 18px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            border-left: 3px solid var(--accent-red);
+            flex: 1;
+            min-width: 180px;
+        }
+        .info-item strong {
+            font-family: var(--font-sub);
+            font-size: 13px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .info-item span {
+            font-size: 15px;
+            font-weight: bold;
+            color: var(--text-light);
+        }
+        .bio-title {
+            font-size: 18px;
+            color: var(--accent-red);
+            margin: 20px 0 8px 0;
+            letter-spacing: 1px;
+        }
+        .bio-desc {
+            line-height: 1.7;
+            font-size: 15px;
+            color: var(--text-dim);
+            margin: 0;
+        }
+
+        .section-title {
+            border-left: 5px solid var(--accent-red);
+            padding-left: 14px;
+            margin-top: 45px;
+            margin-bottom: 25px;
+            font-size: 24px;
+            letter-spacing: 1.5px;
+            background-color: var(--bg-header);
+            padding-top: 12px;
+            padding-bottom: 12px;
+        }
+        .skills-showcase {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+        }
+        .skill-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 25px;
+        }
+        .skill-tab {
+            background-color: var(--bg-main);
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            padding: 12px 10px;
+            width: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .skill-tab:hover {
+            border-color: var(--accent-red);
+            transform: translateY(-4px);
+        }
+        .skill-tab.active {
+            background-color: var(--bg-header);
+            border-color: var(--accent-red);
+            box-shadow: 0 4px 18px var(--accent-glow);
+        }
+        .skill-tab.active .skill-tab-key {
+            color: var(--accent-red);
+        }
+        
+        .skill-logo-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 6px;
+            background-color: rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+        .skill-logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .skill-key-fallback {
+            font-family: var(--font-title);
+            font-size: 20px;
+            color: var(--text-light);
+        }
+        .skill-tab-key {
+            font-family: var(--font-sub);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+            transition: color 0.2s ease;
+        }
+        .skill-tab-name {
+            font-size: 13px;
+            text-align: center;
+            line-height: 1.3;
+            width: 100%;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .skill-display-area {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .video-wrapper {
+            width: 100%;
+            height: 420px;
+            background-color: #0b1117;
+            border: 2px solid var(--accent-red);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+        }
+        .video-wrapper video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .video-fallback {
+            padding: 30px;
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .skill-detail-box {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-red);
+            padding: 24px 28px;
+            border-radius: 6px;
+        }
+        .skill-detail-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+        .skill-detail-key {
+            background-color: var(--accent-red);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .skill-detail-title {
+            margin: 0;
+            color: #fff;
+            font-size: 26px;
+            letter-spacing: 1px;
+        }
+        .skill-detail-desc {
+            margin: 0;
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+        .kw {
+            color: var(--accent-red);
+            font-weight: bold;
+            font-family: var(--font-sub);
+            letter-spacing: 0.5px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            background-color: var(--bg-header);
+            margin-top: 60px;
+            font-size: 14px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-dim);
+        }
+
+        @media (max-width: 992px) {
+            .container {
+                width: 92%;
+            }
+            .profile-box {
+                padding: 24px;
+            }
+            .video-wrapper {
+                height: 340px;
+            }
+            .skill-tab {
+                width: calc(33.333% - 12px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            #nav {
+                flex-direction: column;
+                height: auto;
+                padding: 12px 10px;
+                gap: 12px;
+            }
+            .detail-img-box {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+            }
+            .detail-img {
+                width: 250px;
+                height: 300px;
+            }
+            .top-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .quick-select-wrap {
+                justify-content: space-between;
+            }
+            .video-wrapper {
+                height: 280px;
+            }
+            .skill-tab {
+                width: calc(50% - 10px);
+            }
+        }
+
+        @media (max-width: 520px) {
+            .nav-links {
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav-links li a {
+                font-size: 13px;
+                letter-spacing: 1px;
+            }
+            .detail-hero h1 {
+                font-size: 26px;
+            }
+            .profile-header h2 {
+                font-size: 28px;
+            }
+            .info-item {
+                min-width: 100%;
+            }
+            .section-title {
+                font-size: 20px;
+            }
+            .skills-showcase {
+                padding: 16px;
+            }
+            .video-wrapper {
+                height: 210px;
+            }
+            .skill-detail-box {
+                padding: 18px 16px;
+            }
+            .skill-detail-title {
+                font-size: 20px;
+            }
+            .skill-detail-desc {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="nav">
+        <a href="index.html" class="nav-brand">
+            <img src="images/logo.png" alt="Valorant Logo" class="nav-logo-img">
+            <div class="brand-info">
+                <span class="nav-brand-text">VALORANT<span>.DB</span></span>
+                <small class="nav-brand-sub">TACTICAL SHOOTER DATABASE</small>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Trang Chủ</a></li>
+            <li><a href="about.html">Giới Thiệu</a></li>
+            <li class="active"><a href="agents.html">Đặc Vụ</a></li>
+            <li><a href="weapons.html">Vũ Khí</a></li>
+            <li><a href="maps.html">Bản Đồ</a></li>
+        </ul>
+    </nav>
+
+    <header class="detail-hero">
+        <span class="hero-tag">Tactical Dossier</span>
+        <h1 id="header-title">Hồ Sơ Đặc Vụ</h1>
+        <p>Tiểu sử nhân vật, phân loại chiến thuật và video phân tích kỹ năng trực quan</p>
+    </header>
+
+    <div class="container">
+        <div class="top-actions">
+            <a href="agents.html" class="btn-back">&larr; Quay lại Danh Sách Đặc Vụ</a>
+            <div class="quick-select-wrap">
+                <label for="agentSelector">Xem nhanh Đặc vụ: </label>
+                <select id="agentSelector" class="quick-select" onchange="loadAgent(this.value)"></select>
+            </div>
+        </div>
+
+        <div class="profile-box">
+            <div class="detail-img-box">
+                <img id="a-img" src="" alt="Hình Đặc Vụ" class="detail-img">
+            </div>
+
+            <div class="detail-info">
+                <div class="profile-header">
+                    <h2 id="a-name">Tên Đặc Vụ</h2>
+                    <span class="role-badge" id="a-role">Vai trò</span>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <strong>Quốc gia / Nguồn gốc</strong>
+                        <span id="a-country"></span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Phong cách chiến đấu</strong>
+                        <span id="a-style"></span>
+                    </div>
+                </div>
+
+                <h3 class="bio-title">Tiểu Sử & Tổng Quan</h3>
+                <p id="a-desc" class="bio-desc"></p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Bộ Kỹ Năng (Bấm Vào Kỹ Năng Để Xem Video Minh Họa)</h2>
+
+        <div class="skills-showcase">
+            <div class="skill-tabs" id="skill-tabs"></div>
+
+            <div class="skill-display-area">
+                <div class="video-wrapper">
+                    <video id="v-player" autoplay muted loop playsinline style="display: none;"></video>
+                    <div id="v-fallback" class="video-fallback">
+                        🎬 Vui lòng bấm vào biểu tượng kỹ năng ở trên để xem video minh họa!
+                    </div>
+                </div>
+
+                <div class="skill-detail-box">
+                    <div class="skill-detail-header">
+                        <span class="skill-detail-key" id="d-key">C</span>
+                        <h3 class="skill-detail-title" id="d-name">Tên Kỹ Năng</h3>
+                    </div>
+                    <p class="skill-detail-desc" id="d-desc">Mô tả chi tiết...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Bài tập thực hành môn Lập Trình Web &bull; Valorant Tactical Wiki Dossier</p>
+    </footer>
+
+    <script>
+        const agents = {
+            hush: {
+                name: "Hush", role: "Duelist (Đối Đầu)", country: "Trung Quốc (Quảng Đông)", style: "Ngoại cảm điều hướng kỹ năng, Cơ động & Khống chế không gian",
+                desc: "Đặc vụ Radiant đến từ tỉnh Quảng Đông, Trung Quốc sở hữu siêu năng lực ngoại cảm (Telekinesis). Thay vì chỉ ném kỹ năng thông thường, Hush có thể chủ động điều khiển và bẻ lái quỹ đạo kỹ năng ngay giữa không trung để phá vỡ góc kê của kẻ địch và mở đường tấn công đầy biến ảo.",
+                skills: [
+                    ["Nội tại", "Telekinesis", "NỘI TẠI. Tăng mạnh phạm vi tương tác từ xa. Hush có thể nhặt vũ khí rơi trên mặt đất, thu hồi Spike và kích hoạt công tắc/cửa bản đồ từ khoảng cách an toàn thông qua tâm ngắm."],
+                    ["C", "Flow", "TRANG BỊ một mỏ neo ngoại cảm. BẮN để đặt mỏ neo trong không gian và sau chốc lát phóng nhanh bản thân về phía điểm đó. Nếu KÍCH HOẠT khi đang ở trên không, Hush sẽ lơ lửng tại chỗ trước khi lướt tới."],
+                    ["Q", "Flashbulb", "TRANG BỊ một quả cầu chớp mù ngoại cảm. BẮN để ném cầu ra xa hoặc CHẾ ĐỘ BẮN PHỤ để gắn lên bề mặt. Khi cầu đang bay, TÁI KÍCH HOẠT để bẻ lái hướng bay thẳng theo tâm ngắm và phát nổ làm Mù mọi mục tiêu nhìn vào."],
+                    ["E", "Displacement", "TRANG BỊ thiết bị ngoại cảm. BẮN để phóng thiết bị có thể điều hướng bay theo tâm ngắm. Khi phát nổ sẽ hút mạnh mọi người chơi xung quanh vào tâm và gây Choáng nếu va vào địa hình hoặc người khác. Hồi lại sau mỗi 2 mạng hạ gục."],
+                    ["X", "Suspension", "TRANG BỊ nguồn năng lượng ngoại cảm tối thượng. BẮN để phóng làn sóng ngoại cảm lớn có thể điều hướng theo tâm ngắm. TÁI KÍCH HOẠT để phát nổ, nhấc bổng toàn bộ kẻ địch trúng chiêu lơ lửng và bất động giữa không trung."]
+                ]
+            },
+            iso: {
+                name: "Iso", role: "Duelist (Đối Đầu)", country: "Trung Quốc", style: "Đấu tay đôi 1v1, Càn lướt có khiên chắn",
+                desc: "Sát thủ đánh thuê người Trung Quốc sử dụng năng lượng radianite để tạo khiên chống đạn và ép kẻ địch vào lãnh địa đấu súng 1v1 không lối thoát.",
+                skills: [
+                    ["C", "Contingency", "TRANG BỊ để tập hợp năng lượng lăng kính. BẮN để đẩy một bức tường năng lượng không thể phá hủy tiến về phía trước có khả năng chặn mọi viên đạn."],
+                    ["Q", "Undercut", "TRANG BỊ một tia phân tử. BẮN để ném tia phân tử về phía trước, gây hiệu ứng Suy Yếu trong thời gian ngắn cho mọi người chơi nó chạm phải. Tia này có thể bay xuyên qua các vật thể đặc, bao gồm cả tường."],
+                    ["E", "Double Tap", "BẮT ĐẦU một bộ đếm thời gian tập trung. Khi hoàn tất, tiến vào trạng thái dòng chảy trong đó kẻ địch bị bạn hạ gục hoặc gây sát thương sẽ tạo ra một quả cầu năng lượng. Bắn vỡ quả cầu này sẽ giúp bạn nhận được một lớp khiên hấp thụ một lần sát thương từ bất kỳ nguồn nào."],
+                    ["X", "Kill Contract", "TRANG BỊ một đấu trường liên không gian. BẮN để phóng một cột năng lượng xuyên qua chiến trường, kéo bạn và kẻ địch đầu tiên trúng chiêu vào một đấu trường 1v1. Người chiến thắng trong cuộc đấu tay đôi sẽ rời khỏi đấu trường."]
+                ]
+            },
+            jett: {
+                name: "Jett", role: "Duelist (Đối Đầu)", country: "Hàn Quốc", style: "Cơ động tốc độ cao, Bắn tỉa & Mở giao tranh",
+                desc: "Đại diện đến từ Hàn Quốc với phong cách chiến đấu nhanh nhẹn, lướt gió mở góc và hạ gục đối phương trước khi chúng kịp phản ứng.",
+                skills: [
+                    ["C", "Cloudburst", "LẬP TỨC ném một quả cầu sương mù sẽ bung rộng thành đám mây che khuất tầm nhìn khi va chạm với bề mặt. GIỮ phím kỹ năng để uốn cong đường bay của khói theo hướng tâm ngắm."],
+                    ["Q", "Updraft", "LẬP TỨC đẩy Jett bay vọt lên cao trên không trung."],
+                    ["E", "Tailwind", "KÍCH HOẠT để chuẩn bị một luồng gió lốc trong thời gian giới hạn. TÁI SỬ DỤNG kỹ năng để đẩy Jett lướt nhanh theo hướng đang di chuyển. Nếu đang đứng yên, Jett sẽ lướt về phía trước. Hồi lại sau mỗi 2 mạng hạ gục."],
+                    ["X", "Blade Storm", "TRANG BỊ một bộ dao phi có độ chính xác tuyệt đối. BẮN để phóng một con dao vào mục tiêu và tự động nạp lại toàn bộ số dao khi hạ gục kẻ địch. CHẾ ĐỘ BẮN PHỤ để phóng toàn bộ số dao còn lại nhưng không được nạp lại khi hạ gục."]
+                ]
+            },
+            neon: {
+                name: "Neon", role: "Duelist (Đối Đầu)", country: "Philippines", style: "Tốc độ ánh sáng, Áp sát trượt bắn",
+                desc: "Đặc vụ trẻ tuổi người Philippines mang dòng điện sinh học trong người, có khả năng tăng tốc độ di chuyển áp sát cực nhanh làm rối loạn đội hình địch.",
+                skills: [
+                    ["C", "Fast Lane", "BẮN hai đường năng lượng song song trên mặt đất kéo dài một khoảng ngắn hoặc cho đến khi chạm bề mặt. Các đường này sẽ dựng lên hai bức tường tĩnh điện chặn tầm nhìn."],
+                    ["Q", "Relay Bolt", "LẬP TỨC ném một tia năng lượng nảy một lần. Khi chạm vào mỗi bề mặt, tia năng lượng sẽ tích điện mặt đất bên dưới và gây nổ làm Choáng."],
+                    ["E", "High Gear", "LẬP TỨC truyền năng lượng của Neon để tăng tốc độ di chuyển. Khi đang tích điện, dùng CHẾ ĐỘ BẮN PHỤ để kích hoạt cú trượt điện. Lượt trượt sẽ tự làm mới sau mỗi 2 mạng hạ gục."],
+                    ["X", "Overdrive", "Giải phóng toàn bộ sức mạnh và tốc độ của Neon trong một khoảng thời gian ngắn. BẮN để dẫn luồng năng lượng thành một tia sét chết người có độ chính xác khi di chuyển rất cao. Thời gian hiệu lực đặt lại sau mỗi mạng hạ gục."]
+                ]
+            },
+            phoenix: {
+                name: "Phoenix", role: "Duelist (Đối Đầu)", country: "Anh Quốc", style: "Đấu sĩ nguyên tố lửa, Tự hồi máu & Hồi sinh",
+                desc: "Chàng trai đến từ Vương quốc Anh chiến đấu bằng sức mạnh nguyên tố lửa, vừa có thể tự hồi phục vừa có thể mở giao tranh an toàn nhờ chiêu cuối.",
+                skills: [
+                    ["C", "Blaze", "TRANG BỊ một bức tường lửa. BẮN để tạo ra một đường lửa tiến về phía trước, dựng lên bức tường lửa chặn tầm nhìn và gây sát thương cho người chơi đi qua. GIỮ BẮN để uốn cong tường lửa theo hướng tâm ngắm."],
+                    ["Q", "Curveball", "TRANG BỊ một quả cầu lửa lóe sáng đi theo đường cong và phát nổ chốc lát sau khi ném. BẮN để uốn cong quả cầu lửa sang bên trái, phát nổ và làm Mù bất kỳ người chơi nào nhìn thấy nó. CHẾ ĐỘ BẮN PHỤ để uốn cong quả cầu lửa sang bên phải."],
+                    ["E", "Hot Hands", "TRANG BỊ một quả cầu lửa. BẮN để ném ra một quả cầu lửa phát nổ sau một khoảng thời gian nhất định hoặc khi chạm đất, tạo ra một vùng lửa tồn tại lâu gây sát thương cho kẻ địch và hồi máu cho Phoenix."],
+                    ["X", "Run It Back", "LẬP TỨC đặt một điểm đánh dấu tại vị trí của Phoenix. Khi kỹ năng này đang hoạt động, nếu Phoenix bị hạ gục hoặc hết thời gian hiệu lực, anh sẽ được đưa trở lại vị trí đánh dấu với đầy đủ máu."]
+                ]
+            },
+            raze: {
+                name: "Raze", role: "Duelist (Đối Đầu)", country: "Brazil", style: "Sát thương nổ diện rộng, Phá góc hẹp",
+                desc: "Kỹ sư thuốc nổ đến từ Brazil luôn mang theo hàng loạt vũ khí hạng nặng để càn quét các góc hẹp và phá vỡ mọi công sự phòng thủ.",
+                skills: [
+                    ["C", "Boom Bot", "TRANG BỊ một Robot Bộc Phá. BẮN để triển khai robot chạy theo đường thẳng trên mặt đất, nảy lại khi chạm tường. Robot Bộc Phá sẽ khóa mục tiêu vào bất kỳ kẻ địch nào trong hình nón phía trước và đuổi theo chúng, phát nổ gây sát thương lớn nếu đuổi kịp."],
+                    ["Q", "Blast Pack", "LẬP TỨC ném ra một Gói Thuốc Nổ dính vào các bề mặt. TÁI SỬ DỤNG kỹ năng sau khi triển khai để kích nổ, gây sát thương và đẩy văng mọi thứ trúng phải. Raze không nhận sát thương từ kỹ năng này."],
+                    ["E", "Paint Shells", "TRANG BỊ một quả lựu đạn chùm. BẮN để ném lựu đạn, gây sát thương và tạo ra các quả lựu đạn con, mỗi quả sẽ phát nổ gây sát thương cho bất kỳ ai trong phạm vi."],
+                    ["X", "Showstopper", "TRANG BỊ một khẩu súng phóng tên lửa. BẮN để phóng ra một quả tên lửa gây sát thương diện rộng cực lớn khi va chạm với bất kỳ thứ gì."]
+                ]
+            },
+            reyna: {
+                name: "Reyna", role: "Duelist (Đối Đầu)", country: "Mexico", style: "Sát thủ đơn độc, Hút máu & Vô hình khi có mạng",
+                desc: "Đặc vụ đến từ Mexico, chuyên thu hoạch linh hồn kẻ địch để hồi phục hoặc trở nên bất khả xâm phạm.",
+                skills: [
+                    ["C", "Leer", "TRANG BỊ một con mắt hư không có thể bị phá hủy. KÍCH HOẠT để phóng con mắt về phía trước một quãng ngắn. Con mắt sẽ làm Mù Cận Thị tất cả kẻ địch nhìn vào nó."],
+                    ["Q", "Devour", "Kẻ địch bị Reyna hạ gục sẽ để lại Quả Cầu Linh Hồn tồn tại trong 3 giây. LẬP TỨC tiêu thụ một quả cầu linh hồn gần đó, nhanh chóng hồi máu trong thời gian ngắn. Lượng máu hồi vượt quá 100 sẽ chuyển thành Giáp Ảo."],
+                    ["E", "Dismiss", "LẬP TỨC tiêu thụ một quả cầu linh hồn gần đó, trở nên Vô Hình và Bất Khả Xâm Phạm trong một khoảng thời gian ngắn. Nếu kỹ năng Empress đang kích hoạt, đồng thời trở nên Tàng Hình."],
+                    ["X", "Empress", "LẬP TỨC tiến vào trạng thái cuồng nộ, tăng mạnh tốc độ bắn, tốc độ trang bị và tốc độ thay đạn. Khi có mạng hạ gục, tự động kích hoạt hồi máu Devour và làm mới thời gian hiệu lực."]
+                ]
+            },
+            waylay: {
+                name: "Waylay", role: "Duelist (Đối Đầu)", country: "Thái Lan", style: "Biến ảo ánh sáng, Mở giao tranh & Rút lui bất tử",
+                desc: "Đặc vụ Radiant đến từ Thái Lan làm chủ ánh sáng lăng kính để lướt kép tốc độ cao, làm chậm đối phương và dịch chuyển bất khả xâm phạm.",
+                skills: [
+                    ["C", "Saturate", "LẬP TỨC ném một chùm ánh sáng phát nổ khi tiếp xúc với mặt đất, gây hiệu ứng Cản Trở (làm giảm mạnh tốc độ di chuyển và tốc độ bắn vũ khí) cho những người chơi gần đó."],
+                    ["Q", "Lightspeed", "TRANG BỊ để chuẩn bị cho một cú bứt tốc. BẮN để lướt về phía trước hai lần. CHẾ ĐỘ BẮN PHỤ để lướt một lần. Chỉ có lần lướt đầu tiên mới có thể đưa bạn bay hướng lên trên."],
+                    ["E", "Refract", "LẬP TỨC tạo một luồng sáng báo hiệu trên sàn. TÁI KÍCH HOẠT để nhanh chóng quay trở lại điểm báo hiệu dưới dạng một hạt ánh sáng thuần khiết. Bạn ở trạng thái Bất Khả Xâm Phạm khi đang di chuyển."],
+                    ["X", "Convergent Paths", "TRANG BỊ để tập trung sức mạnh lăng kính của bạn. BẮN để tạo ra một tàn ảnh của chính mình phóng ra một chùm ánh sáng. Sau một khoảng trễ ngắn, bạn được tăng mạnh tốc độ và chùm sáng mở rộng, gây hiệu ứng Cản Trở lên những người chơi khác trong khu vực."]
+                ]
+            },
+            yoru: {
+                name: "Yoru", role: "Duelist (Đối Đầu)", country: "Nhật Bản", style: "Đánh lừa tâm lý, Dịch chuyển & Xâm nhập",
+                desc: "Bậc thầy xâm nhập người Nhật Bản có khả năng tạo vết nứt không gian để đánh lừa và tấn công bất ngờ từ phía sau đối thủ.",
+                skills: [
+                    ["C", "Fakeout", "TRANG BỊ một dư ảnh biến thành bản sao hoàn chỉnh của Yoru khi kích hoạt. BẮN để lập tức cử bản sao chạy về phía trước. CHẾ ĐỘ BẮN PHỤ để đặt một dư ảnh tĩnh tại chỗ. Bản sao sẽ phát nổ và làm Mù khi bị kẻ địch phá hủy."],
+                    ["Q", "Blindside", "TRANG BỊ để xé một mảnh không gian không ổn định từ thực tại. BẮN để ném mảnh không gian đi, kích hoạt một tia chớp làm Mù sau khi nó đập nảy vào một bề mặt cứng."],
+                    ["E", "Gatecrash", "TRANG BỊ một dây neo không gian. BẮN để phóng dây neo đi về phía trước. CHẾ ĐỘ BẮN PHỤ để đặt một dây neo cố định tại chỗ. KÍCH HOẠT để dịch chuyển đến vị trí của dây neo."],
+                    ["X", "Dimensional Drift", "TRANG BỊ một chiếc mặt nạ có thể nhìn xuyên qua các chiều không gian. BẮN để tiến vào chiều không gian của Yoru, không thể bị tác động cũng như không thể bị nhìn thấy bởi kẻ địch bên ngoài."]
+                ]
+            },
+            breach: {
+                name: "Breach", role: "Initiator (Khởi Tranh)", country: "Thụy Điển", style: "Khống chế cứng xuyên địa hình, Mở đường tổng lực",
+                desc: "Người đàn ông mang đôi tay cơ khí sinh học từ Thụy Điển, chuyên bắn các xung chấn xuyên tường để mở đường cho toàn đội tiến công.",
+                skills: [
+                    ["C", "Aftershock", "TRANG BỊ một khối nổ nhiệt hạch. BẮN khối nổ để tạo ra một vụ nổ chậm xuyên qua tường. Vụ nổ gây sát thương cực lớn cho bất kỳ ai đứng trong khu vực ảnh hưởng."],
+                    ["Q", "Flashpoint", "TRANG BỊ một khối nổ làm mù. BẮN khối nổ để tạo ra một vụ nổ nhanh xuyên qua tường. Khối nổ kích hoạt làm Mù tất cả người chơi nhìn vào nó."],
+                    ["E", "Fault Line", "TRANG BỊ một chấn động địa chất. GIỮ BẮN để tăng khoảng cách. THẢ để phát động chấn động, làm Choáng tất cả người chơi trong vùng và trên một đường thẳng dẫn tới vùng đó."],
+                    ["X", "Rolling Thunder", "TRANG BỊ một tích điện địa chấn. BẮN để phóng một cơn địa chấn lan tỏa xuyên qua mọi địa hình trong một hình nón lớn. Địa chấn làm Choáng và hất tung bất kỳ ai trúng phải."]
+                ]
+            },
+            fade: {
+                name: "Fade", role: "Initiator (Khởi Tranh)", country: "Thổ Nhĩ Kỳ", style: "Trinh sát truy vết, Giam cầm & Làm điếc",
+                desc: "Thợ săn tiền thưởng người Thổ Nhĩ Kỳ sử dụng nỗi sợ hãi và bóng đêm để truy lùng vị trí ẩn nấp của từng kẻ địch.",
+                skills: [
+                    ["C", "Prowler", "TRANG BỊ một Quái Vật Ác Mộng. BẮN để phóng Quái Vật đi theo một đường thẳng. Quái Vật sẽ khóa mục tiêu vào bất kỳ kẻ địch hay dấu vết nào phía trước và đuổi theo họ, làm Mù Cận Thị nếu chạm trúng. GIỮ nút BẮN để lái Quái Vật bay theo hướng tâm ngắm."],
+                    ["Q", "Seize", "TRANG BỊ một quả cầu mực ác mộng. BẮN để ném quả cầu. Khi chạm đất, mực sẽ phát nổ và tạo ra một vùng mà kẻ địch bị mắc kẹt không thể thoát ra, đồng thời gây Điếc và Trừ Máu."],
+                    ["E", "Haunt", "TRANG BỊ một thực thể ác mộng. BẮN để ném quả cầu. Khi chạm đất, quả cầu biến thành một thực thể ác mộng làm Lộ Diện vị trí của mọi kẻ địch trong tầm nhìn của nó và tạo dấu vết truy đuổi."],
+                    ["X", "Nightfall", "TRANG BỊ sức mạnh của Nỗi Sợ. BẮN để phóng ra một làn sóng năng lượng ác mộng có thể xuyên qua các bức tường. Năng lượng tạo ra một dấu vết dẫn đến đối thủ kèm theo hiệu ứng Điếc và Trừ Máu."]
+                ]
+            },
+            gekko: {
+                name: "Gekko", role: "Initiator (Khởi Tranh)", country: "Hoa Kỳ", style: "Triệu hồi thú cưng tái sử dụng, Hỗ trợ đặt Spike",
+                desc: "Chàng trai đến từ Los Angeles dẫn đầu biệt đội sinh vật radianite đáng yêu có thể thu hồi lại sau khi sử dụng.",
+                skills: [
+                    ["C", "Mosh Pit", "TRANG BỊ Mosh. BẮN để ném Mosh như một quả lựu đạn. CHẾ ĐỘ BẮN PHỤ để ném tầm thấp. Khi tiếp đất, Mosh nhân bản ra một diện tích lớn và phát nổ sau một khoảng trễ ngắn."],
+                    ["Q", "Wingman", "TRANG BỊ Wingman. BẮN để thả Wingman đi tìm kẻ địch và phát nổ làm Choáng. CHẾ ĐỘ BẮN PHỤ khi nhắm vào khu vực đặt Spike hoặc Spike đã đặt để Wingman tự đặt hoặc gỡ Spike."],
+                    ["E", "Dizzy", "TRANG BỊ Dizzy. BẮN để thả Dizzy bay vọt lên không trung. Dizzy tích tụ năng lượng và phóng ra các tia plasma vào kẻ địch trong tầm nhìn khiến chúng bị Mù."],
+                    ["X", "Thrash", "TRANG BỊ Thrash. BẮN để liên kết với tâm trí của Thrash và điều khiển nó vượt qua lãnh thổ của kẻ địch. KÍCH HOẠT để lao tới trước và phát nổ, Giam Cầm bất kỳ kẻ địch nào trong bán kính nhỏ."]
+                ]
+            },
+            kayo: {
+                name: "KAY/O", role: "Initiator (Khởi Tranh)", country: "Trái Đất Tương Lai", style: "Câm lặng vô hiệu hóa kỹ năng, Mở giao tranh",
+                desc: "Cỗ máy chiến tranh được chế tạo với mục đích duy nhất: tiêu diệt các Radiant bằng cách khóa chặt toàn bộ kỹ năng của chúng.",
+                skills: [
+                    ["C", "FRAG/MENT", "TRANG BỊ một mảnh nổ. BẮN để ném. CHẾ ĐỘ BẮN PHỤ để ném tầm thấp. Mảnh nổ dính vào sàn nhà và phát nổ nhiều lần, gây sát thương gần như chí mạng ở tâm mỗi vụ nổ."],
+                    ["Q", "FLASH/DRIVE", "TRANG BỊ một lựu đạn chớp mù. BẮN để ném xa, lựu đạn sẽ nổ sau một thời gian chờ ngắn, làm Mù bất kỳ ai trong tầm nhìn. CHẾ ĐỘ BẮN PHỤ để ném một quả mù tầm gần phát nổ nhanh."],
+                    ["E", "ZERO/POINT", "TRANG BỊ một lưỡi kiếm áp chế. BẮN để ném. Lưỡi kiếm cắm vào bề mặt đầu tiên nó chạm phải, tích tụ năng lượng và Áp Chế (khóa kỹ năng) bất kỳ ai trong bán kính vụ nổ."],
+                    ["X", "NULL/CMD", "LẬP TỨC quá tải với năng lượng radianite phân cực giúp phát ra các xung năng lượng lớn từ vị trí của KAY/O khiến kẻ địch trúng phải bị Áp Chế. KAY/O nhận Cường Hóa Chiến Đấu và có thể được cứu dậy nếu bị bắn gục."]
+                ]
+            },
+            skye: {
+                name: "Skye", role: "Initiator (Khởi Tranh)", country: "Úc", style: "Dò đường bằng thú linh, Làm mù & Hồi máu nhóm",
+                desc: "Chiến binh thiên nhiên đến từ nước Úc sử dụng các bùa chú gỗ hóa thành thú rừng để mở đường và hồi máu cho đồng đội.",
+                skills: [
+                    ["C", "Regrowth", "TRANG BỊ một bùa chú hồi máu. GIỮ BẮN để truyền năng lượng, hồi máu cho các đồng đội trong phạm vi và tầm nhìn. Skye không thể tự hồi máu cho bản thân."],
+                    ["Q", "Trailblazer", "TRANG BỊ một bùa chú hổ Tasmania. BẮN để thả thú săn mồi ra và điều khiển nó. Khi đang điều khiển, BẮN để vồ tới trước, phát nổ tạo xung chấn gây Choáng và sát thương."],
+                    ["E", "Guiding Light", "TRANG BỊ một bùa chú chim ưng. BẮN để thả nó bay về phía trước. GIỮ BẮN để dẫn đường cho chim ưng bay theo hướng tâm ngắm. TÁI SỬ DỤNG để biến nó thành tia chớp làm Mù."],
+                    ["X", "Seekers", "TRANG BỊ một bùa chú Tinh Linh Dò Tìm. BẮN để thả ra ba Tinh Linh truy tìm ba kẻ địch gần nhất. Nếu chạm được vào mục tiêu, nó sẽ làm Giảm Tầm Nhìn của chúng."]
+                ]
+            },
+            sova: {
+                name: "Sova", role: "Initiator (Khởi Tranh)", country: "Nga", style: "Trinh sát tầm xa, Cung tên nảy tường chính xác",
+                desc: "Cung thủ thiện xạ đến từ vùng lãnh nguyên băng giá nước Nga, không kẻ địch nào có thể trốn thoát khỏi mũi tên dò tìm của anh.",
+                skills: [
+                    ["C", "Owl Drone", "TRANG BỊ một máy bay cú vọ. BẮN để triển khai và điều khiển chuyển động của máy bay. Khi đang điều khiển, BẮN để phóng một phi tiêu đánh dấu làm Lộ Diện vị trí kẻ địch."],
+                    ["Q", "Shock Bolt", "TRANG BỊ một cây cung với mũi tên điện. BẮN để phóng mũi tên nổ đi về phía trước, phát nổ khi va chạm và gây sát thương. CHẾ ĐỘ BẮN PHỤ để thêm tối đa hai lần nảy."],
+                    ["E", "Recon Bolt", "TRANG BỊ một cây cung với mũi tên trinh sát. BẮN để phóng mũi tên trinh sát về phía trước, kích hoạt khi va chạm và làm Lộ Diện vị trí của những kẻ địch gần đó nằm trong đường nhìn của mũi tên."],
+                    ["X", "Hunter's Fury", "TRANG BỊ một cây cung với ba luồng năng lượng tầm xa xuyên tường. BẮN để phóng luồng năng lượng trên một đường thẳng trước mặt Sova, gây sát thương và làm Lộ Diện kẻ địch trúng phải."]
+                ]
+            },
+            tejo: {
+                name: "Tejo", role: "Initiator (Khởi Tranh)", country: "Colombia", style: "Pháo kích đạn đạo dẫn đường, Ép góc chiến thuật",
+                desc: "Cố vấn tình báo kỳ cựu đến từ Colombia, sử dụng hệ thống tên lửa đạn đạo dẫn đường để buộc đối phương phải bỏ vị trí phòng thủ.",
+                skills: [
+                    ["C", "Stealth Drone", "TRANG BỊ một thiết bị bay tàng hình. BẮN để ném thiết bị bay ra phía trước và trực tiếp điều khiển chuyển động của nó. BẮN một lần nữa để kích hoạt xung năng lượng Áp Chế và làm Lộ Diện kẻ địch."],
+                    ["Q", "Special Delivery", "TRANG BỊ một quả lựu đạn dính. BẮN để phóng nó đi. Quả lựu đạn dính vào bề mặt đầu tiên chạm phải và phát nổ, làm Choáng bất kỳ mục tiêu nào trong vụ nổ. CHẾ ĐỘ BẮN PHỤ để nảy một lần."],
+                    ["E", "Guided Salvo", "TRANG BỊ hệ thống nhắm mục tiêu thực tế tăng cường. BẮN để chọn tối đa hai vị trí mục tiêu trên bản đồ. CHẾ ĐỘ BẮN PHỤ để phóng các tên lửa tự hành tới vị trí mục tiêu và phát nổ liên hoàn."],
+                    ["X", "Armageddon", "TRANG BỊ bản đồ tấn công chiến thuật. BẮN để chọn điểm bắt đầu của cuộc không kích. BẮN một lần nữa để thiết lập điểm kết thúc và giải phóng một làn sóng các vụ nổ dọc theo đường dẫn."]
+                ]
+            },
+            astra: {
+                name: "Astra", role: "Controller (Kiểm Soát)", country: "Ghana", style: "Kiểm soát toàn bản đồ từ cõi Tinh Vân",
+                desc: "Đặc vụ đến từ Ghana kiểm soát toàn bộ chiến trường từ cõi thiên giới bằng việc sắp đặt các ngôi sao vũ trụ.",
+                skills: [
+                    ["C", "Gravity Well", "Đặt các Ngôi Sao trong Thể Tinh Vân. KÍCH HOẠT một Ngôi Sao để tạo thành Giếng Trọng Lực kéo người chơi trong khu vực về phía tâm trước khi phát nổ gây hiệu ứng Suy Yếu."],
+                    ["Q", "Nova Pulse", "Đặt các Ngôi Sao trong Thể Tinh Vân. KÍCH HOẠT một Ngôi Sao để kích nổ một Xung Nova. Xung Nova tích tụ năng lượng trong chốc lát rồi phát nổ, làm Choáng tất cả người chơi trong khu vực."],
+                    ["E", "NEBULA", "Đặt các Ngôi Sao trong Thể Tinh Vân. KÍCH HOẠT một Ngôi Sao để biến nó thành Tinh Vân (khói). DÙNG trên một Ngôi Sao để Phân Tán nó và thu hồi ngôi sao về đặt lại."],
+                    ["X", "ASTRAL FORM / COSMIC DIVIDE", "KÍCH HOẠT để tiến vào Thể Tinh Vân. Khi Cosmic Divide đã sạc đầy, dùng CHẾ ĐỘ BẮN PHỤ để chọn hai vị trí tạo bức tường Vách Ngăn Vũ Trụ chặn đứng hoàn toàn đạn và làm nghẹt âm thanh."]
+                ]
+            },
+            brimstone: {
+                name: "Brimstone", role: "Controller (Kiểm Soát)", country: "Hoa Kỳ", style: "Thả khói vệ tinh tức thời, Đốt góc bảo vệ Spike",
+                desc: "Chỉ huy trưởng dày dạn kinh nghiệm người Mỹ, luôn hỗ trợ đồng đội chính xác bằng kho vũ khí quỹ đạo từ trên cao.",
+                skills: [
+                    ["C", "Stim Beacon", "LẬP TỨC ném một máy phát tín hiệu ra trước mặt Brimstone. Khi tiếp đất, máy phát sẽ tạo ra một vùng trường lực giúp người chơi được Cường Hóa Chiến Đấu và Tăng Tốc."],
+                    ["Q", "Incendiary", "TRANG BỊ một súng phóng lựu đạn lửa. BẮN để phóng một quả lựu đạn phát nổ khi dừng lại trên sàn, tạo ra một vùng lửa tồn tại lâu gây sát thương cho người chơi trong vùng đó."],
+                    ["E", "Sky Smoke", "TRANG BỊ bản đồ chiến thuật. BẮN để thiết lập các vị trí mà đám mây khói của Brimstone sẽ hạ cánh. CHẾ ĐỘ BẮN PHỤ để xác nhận, phóng ra các đám mây khói tồn tại lâu chặn tầm nhìn."],
+                    ["X", "Orbital Strike", "TRANG BỊ bản đồ chiến thuật. BẮN để phóng một đòn tấn công laser quỹ đạo kéo dài tại vị trí đã chọn, gây sát thương lớn theo thời gian cho những người chơi kẹt trong khu vực."]
+                ]
+            },
+            clove: {
+                name: "Clove", role: "Controller (Kiểm Soát)", country: "Scotland", style: "Kiểm soát hổ báo, Thả khói sau khi chết & Tự hồi sinh",
+                desc: "Kẻ gây rối bất tử đến từ Scotland sở hữu lối chơi hổ báo, vừa có thể lao vào đấu súng vừa thả khói được ngay cả khi đã nằm xuống.",
+                skills: [
+                    ["C", "Pick-Me-Up", "LẬP TỨC hấp thụ sinh lực của một kẻ địch đã ngã xuống mà Clove đã gây sát thương hoặc tiêu diệt, nhận thêm tốc độ di chuyển và máu tạm thời."],
+                    ["Q", "Meddle", "TRANG BỊ một mảnh tinh chất bất tử. BẮN để ném mảnh tinh chất đi, phát nổ sau một khoảng thời gian ngắn và gây hiệu ứng Trừ Máu tạm thời cho tất cả các mục tiêu nằm trong vùng ảnh hưởng."],
+                    ["E", "Ruse", "TRANG BỊ để quan sát chiến trường từ trên cao. BẮN để thiết lập vị trí mà đám mây của Clove sẽ hạ xuống. CHẾ ĐỘ BẮN PHỤ để xác nhận. Clove có thể sử dụng kỹ năng này cả sau khi đã bị hạ gục."],
+                    ["X", "Not Dead Yet", "Sau khi chết, KÍCH HOẠT để hồi sinh. Khi đã hồi sinh, Clove phải kiếm được một mạng hạ gục hoặc một hỗ trợ gây sát thương trong một khoảng thời gian nhất định, nếu không họ sẽ chết."]
+                ]
+            },
+            harbor: {
+                name: "Harbor", role: "Controller (Kiểm Soát)", country: "Ấn Độ", style: "Tường nước uốn lượn, Khiên cầu chắn đạn",
+                desc: "Đặc vụ đến từ bờ biển Ấn Độ sử dụng cổ vật điều khiển những con sóng khổng lồ để che chắn tầm nhìn và bảo vệ đồng đội.",
+                skills: [
+                    ["C", "High Tide", "TRANG BỊ một bức tường nước. BẮN để phóng nước đi dọc theo mặt đất về phía trước. GIỮ BẮN để dẫn đường cho dòng nước đi theo hướng tâm ngắm của bạn, dựng lên bức tường nước dọc theo đường đi."],
+                    ["Q", "Storm Surge", "TRANG BỊ một con sóng nước cuộn xoáy. BẮN để phóng con sóng tiến về phía trước và xuyên qua các bức tường. TÁI SỬ DỤNG để dừng con sóng lại. Kẻ địch trúng phải sẽ bị Làm Chậm."],
+                    ["E", "Cove", "TRANG BỊ một quả cầu nước che chắn. BẮN để ném. CHẾ ĐỘ BẮN PHỤ để ném tầm thấp. Khi chạm đất, tạo ra một lá chắn nước có thể bị phá hủy giúp chặn đứng các viên đạn."],
+                    ["X", "Reckoning", "TRANG BỊ toàn bộ sức mạnh từ Cổ Vật. BẮN để triệu hồi một hồ mạch nước phun trên mặt đất. Những kẻ địch trong khu vực sẽ bị nhắm mục tiêu bởi các đòn mạch nước phun liên tiếp gây Choáng."]
+                ]
+            },
+            miks: {
+                name: "Miks", role: "Controller (Kiểm Soát)", country: "Croatia", style: "Kiểm soát bằng sóng âm, Đa dụng hỗ trợ đồng đội",
+                desc: "Bậc thầy kiểm soát âm thanh đến từ Croatia, kết hợp khả năng thả khói sóng âm linh hoạt với việc hồi máu và tăng tốc cho đồng đội.",
+                skills: [
+                    ["C", "M-Pulse", "TRANG BỊ thiết bị cộng hưởng sóng âm hai chế độ. BẮN để phóng một xung sóng âm tần số cao làm Choáng kẻ địch trúng phải. CHẾ ĐỘ BẮN PHỤ để chuyển sang tần số phát sóng Hồi Máu cho đồng đội đứng gần."],
+                    ["Q", "Harmonize", "KÍCH HOẠT để đồng bộ nhịp điệu chiến đấu với một đồng đội mục tiêu, trao hiệu ứng Cường Hóa (tăng tốc độ di chuyển và giảm thời gian hồi kỹ năng) cho cả hai. Tự làm mới khi có mạng hạ gục."],
+                    ["E", "Waveform", "TRANG BỊ bộ điều khiển tần số âm thanh. BẮN để triển khai các quả cầu khói sóng âm dày đặc giúp chặn tầm nhìn tại các vị trí chiến lược đã chọn."],
+                    ["X", "Bassquake", "TRANG BỊ bộ khuếch đại siêu trầm tối thượng. BẮN để giải phóng một luồng sóng xung kích âm thanh khổng lồ càn quét phía trước, đẩy lùi, Làm Chậm và gây Điếc cho toàn bộ kẻ địch trong khu vực."]
+                ]
+            },
+            omen: {
+                name: "Omen", role: "Controller (Kiểm Soát)", country: "Bóng tối", style: "Biến ảnh linh hoạt, Khói tầm xa tự hồi",
+                desc: "Thợ săn bí ẩn ẩn mình trong bóng tối, gieo rắc nỗi kinh hoàng bằng những pha dịch chuyển khó lường và cầu khói đen đặc.",
+                skills: [
+                    ["C", "Shrouded Step", "TRANG BỊ một kỹ năng bước đi trong bóng tối và xem cự ly của nó. BẮN để bắt đầu một khoảng niệm ngắn, sau đó dịch chuyển đến vị trí đã đánh dấu."],
+                    ["Q", "Paranoia", "TRANG BỊ một bóng ma làm mù. BẮN để phóng bóng ma về phía trước, nhanh chóng làm Giảm Tầm Nhìn và làm Điếc tất cả những người chơi nó chạm phải. Đạn này có thể đi xuyên qua các bức tường."],
+                    ["E", "Dark Cover", "TRANG BỊ một quả cầu bóng tối, tiến vào thế giới phân tách để đặt và nhắm mục tiêu cho các quả cầu. NHẤN nút kỹ năng để ném quả cầu bóng tối đến vị trí đã đánh dấu, tạo ra một quả cầu bóng tối chặn tầm nhìn."],
+                    ["X", "From the Shadows", "TRANG BỊ một bản đồ chiến thuật. BẮN để bắt đầu dịch chuyển đến vị trí đã chọn. Trong khi đang dịch chuyển, Omen sẽ xuất hiện dưới dạng một Bóng Râm có thể bị kẻ địch phá hủy để hủy bỏ quá trình dịch chuyển."]
+                ]
+            },
+            viper: {
+                name: "Viper", role: "Controller (Kiểm Soát)", country: "Hoa Kỳ", style: "Tường độc chia cắt bản đồ, Rút máu theo thời gian",
+                desc: "Nhà hóa học người Mỹ sử dụng các thiết bị phun độc tố nhiên liệu để chia cắt hoàn toàn khu vực giao tranh và rút máu kẻ địch.",
+                skills: [
+                    ["C", "Snake Bite", "TRANG BỊ một súng phóng hóa chất. BẮN để phóng một ống chứa vỡ ra khi chạm sàn, tạo ra một vùng hóa chất tồn tại lâu gây sát thương và áp dụng hiệu ứng Suy Yếu."],
+                    ["Q", "Poison Cloud", "TRANG BỊ một máy phát khí độc. BẮN để ném máy phát luôn duy trì trong suốt vòng đấu. TÁI SỬ DỤNG kỹ năng để tạo ra một đám mây khí độc tiêu hao nhiên liệu."],
+                    ["E", "Toxic Screen", "TRANG BỊ một súng phóng máy phát khí độc. BẮN để triển khai một hàng dài các máy phát khí độc. TÁI SỬ DỤNG kỹ năng để tạo ra một bức tường khí độc cao tiêu hao nhiên liệu."],
+                    ["X", "Viper's Pit", "TRANG BỊ một bình phun hóa chất. BẮN để phun một đám mây hóa chất ra mọi hướng xung quanh Viper, tạo ra một đám mây lớn làm giảm tầm nhìn và gây Trừ Máu tối đa của người chơi bên trong nó."]
+                ]
+            },
+            chamber: {
+                name: "Chamber", role: "Sentinel (Hộ Vệ)", country: "Pháp", style: "Thiện xạ phòng ngự, Bắn tỉa & Dịch chuyển",
+                desc: "Nhà thiết kế vũ khí hào hoa người Pháp, phòng thủ khu vực bằng chính khả năng thiện xạ từ những khẩu súng đặt làm riêng.",
+                skills: [
+                    ["C", "Trademark", "TRANG BỊ một cái bẫy quét tìm kẻ địch. BẮN để đặt nó trên mặt đất. Khi một kẻ địch trong tầm nhìn đi vào phạm vi, bẫy sẽ đếm ngược rồi tạo ra một vùng Làm Chậm người chơi bị kẹt bên trong."],
+                    ["Q", "Headhunter", "KÍCH HOẠT để trang bị một khẩu súng lục hạng nặng. CHẾ ĐỘ BẮN PHỤ khi đang trang bị súng lục để ngắm bắn qua đầu ruồi."],
+                    ["E", "Rendezvous", "TRANG BỊ một mỏ neo dịch chuyển. BẮN để đặt nó trên mặt đất. Khi đang ở trên mặt đất và trong phạm vi của mỏ neo, TÁI KÍCH HOẠT để nhanh chóng dịch chuyển đến mỏ neo."],
+                    ["X", "Tour De Force", "KÍCH HOẠT để triệu hồi một khẩu súng bắn tỉa tùy chỉnh cực mạnh sẽ tiêu diệt kẻ địch bằng bất kỳ phát bắn trúng trực tiếp nào ở phần thân trên. Hạ gục một kẻ địch sẽ tạo ra một vùng Làm Chậm."]
+                ]
+            },
+            cypher: {
+                name: "Cypher", role: "Sentinel (Hộ Vệ)", country: "Ma-rốc", style: "Giám sát thông tin, Bẫy dây khóa sườn",
+                desc: "Mạng lưới tình báo một người đến từ Ma-rốc, không một bước di chuyển nào của kẻ địch có thể lọt qua hệ thống bẫy và camera của ông.",
+                skills: [
+                    ["C", "Trapwire", "TRANG BỊ một cuộn dây bẫy. BẮN để đặt một sợi dây bẫy ẩn giấu tại vị trí mục tiêu. Người chơi phe địch đi qua dây bẫy sẽ bị trói chân, Lộ Diện và Choáng nếu không kịp phá hủy thiết bị."],
+                    ["Q", "Cyber Cage", "LẬP TỨC ném bẫy lồng điều khiển học ra trước mặt Cypher. KÍCH HOẠT để tạo ra một vùng chặn tầm nhìn và phát ra âm thanh báo động khi kẻ địch đi qua nó."],
+                    ["E", "Spycam", "TRANG BỊ một máy quay do thám. BẮN để đặt máy quay tại vị trí mục tiêu. TÁI SỬ DỤNG kỹ năng này để điều khiển góc nhìn của máy quay và BẮN phi tiêu đánh dấu làm Lộ Diện kẻ địch."],
+                    ["X", "Neural Theft", "LẬP TỨC sử dụng trên một người chơi phe địch đã chết trong tâm ngắm của bạn để làm Lộ Diện vị trí của tất cả những người chơi phe địch còn sống."]
+                ]
+            },
+            deadlock: {
+                name: "Deadlock", role: "Sentinel (Hộ Vệ)", country: "Na Uy", style: "Chặn đường tiến công, Bẫy âm thanh & Bắt giữ",
+                desc: "Đặc vụ tinh nhuệ người Na Uy sử dụng mạng lưới dây truyền dẫn nanowire để chặn đứng mọi đợt càn lướt vào khu vực phòng thủ.",
+                skills: [
+                    ["C", "GravNet", "TRANG BỊ một quả lựu đạn GravNet. BẮN để ném. CHẾ ĐỘ BẮN PHỤ để ném tầm thấp. GravNet phát nổ khi tiếp đất, buộc bất kỳ kẻ địch nào kẹt bên trong phải cúi ngồi xuống và di chuyển chậm chạp."],
+                    ["Q", "Sonic Sensor", "TRANG BỊ một Cảm Biến Âm Thanh. BẮN để triển khai. Cảm biến sẽ theo dõi một khu vực và gây Choáng nếu phát hiện tiếng bước chân, tiếng súng hoặc tiếng động kỹ năng đáng kể."],
+                    ["E", "Barrier Mesh", "TRANG BỊ một đĩa Lưới Rào Chắn. BẮN để ném ra phía trước. Khi tiếp đất, chiếc đĩa tạo ra các rào chắn bắt nguồn từ điểm gốc giúp chặn đứng chuyển động của mọi nhân vật."],
+                    ["X", "Annihilation", "TRANG BỊ một Máy Gia Tốc Dây Nano. BẮN để phóng ra một xung dây nano bắt giữ kẻ địch đầu tiên chạm phải vào kén và kéo dọc theo một đường dẫn dây nano tới chết nếu không được giải cứu."]
+                ]
+            },
+            killjoy: {
+                name: "Killjoy", role: "Sentinel (Hộ Vệ)", country: "Đức", style: "Phòng thủ tự động bằng ụ súng & bọ nano",
+                desc: "Thiên tài phát minh đến từ nước Đức dễ dàng trấn giữ toàn bộ khu vực đặt Spike bằng dàn robot và thiết bị tự động hóa.",
+                skills: [
+                    ["C", "Nanoswarm", "TRANG BỊ một quả lựu đạn Nanoswarm. BẮN để ném lựu đạn. Khi tiếp đất, Nanoswarm chuyển sang trạng thái tàng hình. KÍCH HOẠT Nanoswarm để triển khai một đàn bọ nano gây sát thương."],
+                    ["Q", "Alarmbot", "TRANG BỊ một Robot Báo Động ẩn. BẮN để triển khai một robot săn lùng những kẻ địch dám bước vào phạm vi. Sau khi tiếp cận mục tiêu, robot phát nổ và gây hiệu ứng Suy Yếu."],
+                    ["E", "Turret", "TRANG BỊ một Ụ Súng. BẮN để triển khai một ụ súng bắn vào kẻ địch trong một hình nón 180 độ. CHẾ ĐỘ BẮN PHỤ để đổi hướng ụ súng."],
+                    ["X", "Lockdown", "TRANG BỊ thiết bị Phong Tỏa. BẮN để triển khai thiết bị. Sau một khoảng thời gian khởi động dài, thiết bị sẽ Giam Cầm tất cả kẻ địch bị bắt trong bán kính."]
+                ]
+            },
+            sage: {
+                name: "Sage", role: "Sentinel (Hộ Vệ)", country: "Trung Quốc", style: "Hỗ trợ hồi phục, Dựng tường băng & Hồi sinh",
+                desc: "Thành trì vững chắc đến từ Trung Quốc, mang lại sự an tâm tuyệt đối cho đồng đội nhờ khả năng dựng tường băng và hồi sinh.",
+                skills: [
+                    ["C", "Barrier Orb", "TRANG BỊ một quả cầu rào chắn. BẮN để đặt một bức tường rắn chắc. CHẾ ĐỘ BẮN PHỤ làm xoay chiều đặt tường."],
+                    ["Q", "Slow Orb", "TRANG BỊ một quả cầu làm chậm. BẮN để ném một quả cầu làm chậm sẽ phát nổ khi chạm đất, tạo ra một vùng tồn tại lâu Làm Chậm những người chơi bị kẹt bên trong."],
+                    ["E", "Healing Orb", "TRANG BỊ một quả cầu hồi máu. BẮN khi tâm ngắm đặt trên một đồng đội đang bị thương để kích hoạt hồi máu theo thời gian cho họ. CHẾ ĐỘ BẮN PHỤ để tự hồi máu cho bản thân."],
+                    ["X", "Resurrection", "TRANG BỊ một kỹ năng hồi sinh. BẮN khi tâm ngắm đặt trên một đồng đội đã chết để bắt đầu hồi sinh họ trở lại sự sống với đầy đủ máu."]
+                ]
+            },
+            veto: {
+                name: "Veto", role: "Sentinel (Hộ Vệ)", country: "Senegal", style: "Khắc chế trang bị địch, Phòng ngự đột biến DNA",
+                desc: "Chiến binh thực thi người Senegal mang đột biến DNA có khả năng vô hiệu hóa công nghệ và trang bị của đối phương, đưa giao tranh về đấu súng thuần túy.",
+                skills: [
+                    ["C", "Crosscut", "TRANG BỊ một lốc xoáy. BẮN để đặt trên mặt đất. Khi đang ở trong phạm vi và nhìn vào lốc xoáy, TÁI KÍCH HOẠT để dịch chuyển đến lốc xoáy."],
+                    ["Q", "Chokehold", "TRANG BỊ một mảnh chất nhờn đột biến. BẮN để ném. Mảnh vỡ triển khai khi va chạm, tạo ra một cái bẫy giữ nguyên vị trí kẻ địch đi qua, gây Điếc và Trừ Máu."],
+                    ["E", "Interceptor", "TRANG BỊ một Phagosome. BẮN để đặt Phagosome tại vị trí mong muốn. TÁI SỬ DỤNG để kích hoạt giúp tiêu hủy bất kỳ công cụ hỗ trợ nào bay qua."],
+                    ["X", "Evolution", "LẬP TỨC bắt đầu đột biến hoàn toàn, nhận được cường hóa chiến đấu, hồi phục và trở nên MIỄN NHIỄM với mọi dạng hiệu ứng bất lợi và sát thương kỹ năng."]
+                ]
+            },
+            vyse: {
+                name: "Vyse", role: "Sentinel (Hộ Vệ)", country: "Bí ẩn", style: "Cô lập mục tiêu bằng tường ẩn, Tước vũ khí chính",
+                desc: "Bậc thầy thao túng kim loại lỏng, sử dụng bẫy tường ẩn và gai kim loại để chia cắt đội hình và khóa vũ khí chính của kẻ địch.",
+                skills: [
+                    ["C", "Razorvine", "TRANG BỊ một tổ kim loại lỏng. BẮN để phóng đi. Khi tiếp đất, cái tổ trở nên tàng hình. Khi được KÍCH HOẠT, nó trải rộng ra thành một tổ dây gai lớn Làm Chậm và gây sát thương."],
+                    ["Q", "Shear", "TRANG BỊ các sợi kim loại lỏng. BẮN để đặt một bẫy tường ẩn. Khi một kẻ địch bước qua, một bức tường không thể phá hủy sẽ trồi lên từ mặt đất phía sau chúng."],
+                    ["E", "Arc Rose", "TRANG BỊ một Bông Hồng Hồ Quang. Nhắm vào một bề mặt và BẮN để đặt ẩn giấu, hoặc dùng CHẾ ĐỘ BẮN PHỤ để đặt xuyên qua bề mặt đó. TÁI SỬ DỤNG để làm Mù tất cả người chơi đang nhìn vào nó."],
+                    ["X", "Steel Garden", "TRANG BỊ một bụi gai kim loại lỏng. BẮN để phóng kim loại tuôn trào từ Vyse như một cơn mưa gai kim loại, sau đó LÀM KẸT vũ khí chính của kẻ địch sau một khoảng thời gian khởi động ngắn."]
+                ]
+            }
+        };
+
+        const selector = document.getElementById('agentSelector');
+        Object.keys(agents).forEach(key => {
+            const opt = document.createElement('option');
+            opt.value = key;
+            opt.textContent = agents[key].name;
+            selector.appendChild(opt);
+        });
+
+        let currentAgentKey = 'hush';
+
+        function normalizeFileName(name) {
+            let clean = name.trim().toUpperCase();
+            if (clean.includes("ASTRAL FORM") || clean.includes("COSMIC DIVIDE")) {
+                return "ASTRAL_FORM_-_COSMIC_DIVIDE";
+            }
+            if (clean === "FLASH/DRIVE") return "FLASHDRIVE";
+            if (clean === "ZERO/POINT") return "ZEROPOINT";
+            if (clean === "FRAG/MENT") return "FRAGMENT";
+            if (clean === "NULL/CMD") return "NULLCMD";
+            return clean.replace(/ \/ /g, '_-_').replace(/\//g, '').replace(/\s+/g, '_').replace(/['’]/g, '');
+        }
+
+        function loadAgent(id) {
+            currentAgentKey = agents[id] ? id : 'hush';
+            const data = agents[currentAgentKey];
+
+            document.title = data.name + " - Hồ Sơ Đặc Vụ Valorant";
+            document.getElementById('header-title').innerText = "Hồ Sơ Đặc Vụ: " + data.name;
+            document.getElementById('a-name').innerText = data.name;
+            document.getElementById('a-role').innerText = data.role;
+            document.getElementById('a-country').innerText = data.country;
+            document.getElementById('a-style').innerText = data.style;
+            document.getElementById('a-desc').innerText = data.desc;
+
+            const imgEl = document.getElementById('a-img');
+            imgEl.src = "agents/" + currentAgentKey + ".jpg";
+            imgEl.alt = data.name;
+
+            selector.value = currentAgentKey;
+
+            let tabsHTML = "";
+            data.skills.forEach((s, idx) => {
+                const rawUpper = s[1].trim().toUpperCase();
+                const baseFileName = normalizeFileName(s[1]);
+                const spaceClean = rawUpper.replace(/['’]/g, '').replace(/ \/ /g, ' - ').replace(/\//g, '');
+                const spaceWithApos = rawUpper.replace(/ \/ /g, ' - ').replace(/\//g, '');
+                const underscoreWithApos = rawUpper.replace(/ \/ /g, '_-_').replace(/\//g, '').replace(/\s+/g, '_');
+
+                const candidateLogos = [
+                    `agents/skill/${baseFileName}.jpg`,
+                    `agents/skill/${encodeURIComponent(spaceClean)}.jpg`,
+                    `agents/skill/${encodeURIComponent(spaceWithApos)}.jpg`,
+                    `agents/skill/${encodeURIComponent(underscoreWithApos)}.jpg`,
+                    `agents/skill/v${baseFileName}.jpg`
+                ];
+
+                const candidateAttr = candidateLogos.join('|');
+
+                tabsHTML += `
+                <div class="skill-tab ${idx === 0 ? 'active' : ''}" onclick="selectSkill(${idx}, this)">
+                    <div class="skill-logo-box">
+                        <img src="${candidateLogos[0]}" alt="" data-candidates="${candidateAttr}" data-step="0" onerror="
+                            let arr = this.dataset.candidates.split('|');
+                            let nextStep = parseInt(this.dataset.step || 0) + 1;
+                            if (nextStep < arr.length) {
+                                this.dataset.step = nextStep;
+                                this.src = arr[nextStep];
+                            } else {
+                                this.style.display = 'none';
+                                this.nextElementSibling.style.display = 'block';
+                            }
+                        ">
+                        <span class="skill-key-fallback" style="display:none;">${s[0]}</span>
+                    </div>
+                    <span class="skill-tab-key">Phím ${s[0]}</span>
+                    <span class="skill-tab-name">${s[1]}</span>
+                </div>`;
+            });
+            document.getElementById('skill-tabs').innerHTML = tabsHTML;
+
+            selectSkill(0, document.querySelector('.skill-tab'));
+        }
+
+        function selectSkill(index, tabEl) {
+            const data = agents[currentAgentKey];
+            const s = data.skills[index];
+            const baseFileName = normalizeFileName(s[1]);
+            const rawUnderscore = s[1].trim().toUpperCase().replace(/ \/ /g, '_-_').replace(/\//g, '').replace(/\s+/g, '_');
+
+            const videoCandidates = [
+                `https://res.cloudinary.com/ufutg9ng/video/upload/videoskill/${baseFileName}.mp4`,
+                `https://res.cloudinary.com/ufutg9ng/video/upload/videoskill/${encodeURIComponent(rawUnderscore)}.mp4`,
+                `https://res.cloudinary.com/ufutg9ng/video/upload/videoskill/${baseFileName.toLowerCase()}.mp4`,
+                `https://res.cloudinary.com/ufutg9ng/video/upload/${baseFileName}.mp4`
+            ];
+
+            document.querySelectorAll('.skill-tab').forEach(el => el.classList.remove('active'));
+            if (tabEl) tabEl.classList.add('active');
+
+            document.getElementById('d-key').innerText = "PHÍM " + s[0];
+            document.getElementById('d-name').innerText = s[1];
+            document.getElementById('d-desc').innerHTML = highlightKeywords(s[2]);
+
+            const player = document.getElementById('v-player');
+            const fallback = document.getElementById('v-fallback');
+
+            player.style.display = 'block';
+            fallback.style.display = 'none';
+            player.controls = false;
+            player.muted = true;
+            player.volume = 0;
+
+            player.onerror = function() {
+                let nextTry = parseInt(player.dataset.retryIdx || 0) + 1;
+                if (nextTry < videoCandidates.length) {
+                    player.dataset.retryIdx = nextTry;
+                    player.src = videoCandidates[nextTry];
+                    player.controls = false;
+                    player.muted = true;
+                    player.volume = 0;
+                    player.load();
+                    player.play().catch(() => {});
+                    return;
+                }
+                player.style.display = 'none';
+                fallback.style.display = 'block';
+                fallback.innerHTML = `🎬 <strong>Video minh họa: ${s[1]} (${s[0]})</strong><br>
+                <span style="font-size: 11px; color: var(--accent-red);">Không tìm thấy video: ${videoCandidates[0]}</span>`;
+            };
+
+            player.onloadeddata = function() {
+                player.style.display = 'block';
+                fallback.style.display = 'none';
+            };
+
+            delete player.dataset.retryIdx;
+            player.src = encodeURI(videoCandidates[0]);
+            player.controls = false;
+            player.muted = true;
+            player.volume = 0;
+            player.load();
+            player.play().catch(() => {});
+        }
+
+        function highlightKeywords(text) {
+            const kws = ["CHẾ ĐỘ BẮN PHỤ","TÁI KÍCH HOẠT","TÁI SỬ DỤNG","GIỮ BẮN","KÍCH HOẠT","TRANG BỊ","BẮT ĐẦU","LẬP TỨC","NỘI TẠI","BẮN","GIỮ","THẢ","DÙNG","NHẤN"];
+            const re = new RegExp(`(?<![\\p{L}])(${kws.join('|')})(?![\\p{L}])`, 'gu');
+            return text.replace(re, '<span class="kw">$1</span>');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const agentId = (params.get('id') || 'hush').toLowerCase();
+            loadAgent(agentId);
+        });
+    </script>
+</body>
+</html>

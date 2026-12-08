@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh Sách Đặc Vụ - Valorant Protocol</title>
+	
+	<link rel="icon" type="image/png" href="images/logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700;900&family=Rajdhani:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
+
+    <style>
+        :root {
+            --bg-main: #0f1923;
+            --bg-card: #162029;
+            --bg-header: #1f2731;
+            --accent-red: #ff4655;
+            --accent-glow: rgba(255, 70, 85, 0.45);
+            --text-light: #ece8e1;
+            --text-dim: #9aa4af;
+            --border-color: #283442;
+            
+            /* Font chữ */
+            --font-title: 'Oswald', sans-serif;
+            --font-sub: 'Rajdhani', sans-serif;
+            --font-body: 'Roboto', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        /* TÙY BIẾN THANH CUỘN (SCROLLBAR) PHONG CÁCH VALORANT */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b1117;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #283442;
+            border-radius: 5px;
+            border: 2px solid #0b1117;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-red);
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-main);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .agent-name-link, .hero-tag, .category-title span {
+            font-family: var(--font-title);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+        a:hover {
+            color: var(--accent-red);
+        }
+
+        /* 1. NAVBAR ĐỒNG BỘ CÓ LOGO TRÁI VÀ MENU PHẢI */
+        #nav {
+            background-color: #141b22;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: 62px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .nav-logo-img {
+            height: 36px;
+            width: auto;
+            max-width: 120px;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.25s ease;
+        }
+
+        .nav-brand:hover .nav-logo-img {
+            transform: scale(1.08);
+        }
+
+        .brand-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-brand-text {
+            font-family: var(--font-title);
+            font-size: 20px;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1;
+            letter-spacing: 1px;
+        }
+
+        .nav-brand-text span {
+            color: var(--accent-red);
+        }
+
+        .nav-brand-sub {
+            font-family: var(--font-sub);
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            color: var(--text-dim);
+            margin-top: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 24px;
+        }
+
+        .nav-links li a {
+            font-family: var(--font-sub);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 16px;
+            letter-spacing: 2px;
+            padding: 6px 4px;
+            display: block;
+        }
+
+        .nav-links li.active a {
+            color: var(--accent-red);
+            border-bottom: 2px solid var(--accent-red);
+        }
+
+        /* 2. HERO BANNER KIỂU MASSIVE */
+        .agents-hero {
+            position: relative;
+            padding: 60px 20px 45px 20px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(31, 39, 49, 0.6) 0%, rgba(15, 25, 35, 1) 100%);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .hero-tag {
+            display: inline-block;
+            background-color: rgba(255, 70, 85, 0.15);
+            color: var(--accent-red);
+            border: 1px solid var(--accent-red);
+            padding: 5px 12px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            border-radius: 3px;
+            margin-bottom: 15px;
+        }
+        .agents-hero h1 {
+            font-size: clamp(32px, 6vw, 64px);
+            font-weight: 900;
+            letter-spacing: 4px;
+            margin: 0 0 12px 0;
+            color: #fff;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+        }
+        .agents-hero p {
+            color: var(--text-dim);
+            font-size: 15px;
+            max-width: 680px;
+            margin: 0 auto 30px auto;
+            line-height: 1.6;
+        }
+
+        /* 3. THANH TÌM KIẾM */
+        .search-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .search-box {
+            width: 100%;
+            background-color: #162029;
+            border: 2px solid var(--border-color);
+            border-radius: 30px;
+            padding: 14px 25px;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-family: var(--font-body);
+        }
+        .search-box:focus {
+            border-color: var(--accent-red);
+            box-shadow: 0 0 18px var(--accent-glow);
+        }
+
+        /* 4. THANH LỌC VAI TRÒ */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+        .filter-btn {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-dim);
+            font-family: var(--font-sub);
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--accent-red);
+            color: #ffffff;
+            border-color: var(--accent-red);
+            box-shadow: 0 4px 12px rgba(255, 70, 85, 0.35);
+        }
+
+        /* 5. NỘI DUNG CONTAINER CHÍNH */
+        .container {
+            width: 92%;
+            max-width: 1250px;
+            margin: 40px auto;
+        }
+        .category-title {
+            border-left: 5px solid var(--accent-red);
+            padding: 10px 14px;
+            background-color: var(--bg-header);
+            margin: 35px 0 25px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .category-title span {
+            font-size: 22px;
+        }
+        .category-title small {
+            font-family: var(--font-sub);
+            font-size: 14px;
+            color: var(--text-dim);
+            letter-spacing: 0.5px;
+            text-transform: none;
+        }
+
+        /* 6. LƯỚI CARD ĐẶC VỤ */
+        .agent-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+            margin-bottom: 45px;
+        }
+        .agent-card {
+            position: relative;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            overflow: visible;
+            transition: all 0.25s ease;
+        }
+        .agent-card:hover {
+            border-color: var(--accent-red);
+            transform: translateY(-6px);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.6);
+            z-index: 50;
+        }
+
+        .img-container {
+            width: 100%;
+            height: 310px;
+            overflow: hidden;
+            background: linear-gradient(180deg, #1c2632 0%, #101820 100%);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
+        }
+        .agent-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform 0.35s ease;
+        }
+        .agent-card:hover .agent-img {
+            transform: scale(1.05);
+        }
+
+        .name-box {
+            background-color: #ece8e1;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom-left-radius: 5px;
+            border-bottom-right-radius: 5px;
+        }
+        .agent-name-link {
+            color: #0f1923;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+        .agent-card:hover .agent-name-link {
+            color: var(--accent-red);
+        }
+        .card-view-icon {
+            color: #0f1923;
+            font-size: 14px;
+            opacity: 0.6;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .agent-card:hover .card-view-icon {
+            opacity: 1;
+            transform: translateX(3px);
+            color: var(--accent-red);
+        }
+
+        /* 7. MINI POPUP KỸ NĂNG */
+        .mini-popup {
+            position: absolute;
+            left: 50%;
+            bottom: calc(100% + 12px);
+            transform: translateX(-50%) translateY(8px);
+            width: 290px;
+            background-color: #0f1923;
+            border: 2px solid var(--accent-red);
+            border-radius: 6px;
+            padding: 14px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.95);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 100;
+            text-align: left;
+        }
+        .mini-popup::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -8px;
+            border-width: 8px;
+            border-style: solid;
+            border-color: var(--accent-red) transparent transparent transparent;
+        }
+        .agent-card:hover .mini-popup {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+        .mini-popup h4 {
+            margin: 0 0 8px 0;
+            color: var(--accent-red);
+            font-size: 16px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+        .mini-popup ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--text-light);
+        }
+        .mini-popup ul li strong {
+            color: var(--accent-red);
+            font-family: var(--font-sub);
+            font-size: 14px;
+        }
+
+        .no-result {
+            display: none;
+            text-align: center;
+            color: var(--accent-red);
+            font-family: var(--font-title);
+            font-size: 20px;
+            margin: 40px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            background-color: var(--bg-header);
+            margin-top: 60px;
+            font-size: 14px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-dim);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .container {
+                width: 94%;
+            }
+            .agent-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 16px;
+            }
+            .img-container {
+                height: 270px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #nav {
+                flex-direction: column;
+                height: auto;
+                padding: 12px 10px;
+                gap: 12px;
+            }
+            .agents-hero {
+                padding: 40px 15px 30px 15px;
+            }
+            .agent-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+            .img-container {
+                height: 240px;
+            }
+            .filter-container {
+                gap: 8px;
+            }
+            .filter-btn {
+                padding: 6px 14px;
+                font-size: 12px;
+            }
+            .mini-popup {
+                display: none;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .nav-links {
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav-links li a {
+                font-size: 13px;
+                letter-spacing: 1px;
+            }
+            .agents-hero h1 {
+                font-size: 28px;
+                letter-spacing: 2px;
+            }
+            .agents-hero p {
+                font-size: 13px;
+                margin-bottom: 20px;
+            }
+            .category-title {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+            .category-title span {
+                font-size: 18px;
+            }
+            .category-title small {
+                font-size: 12px;
+            }
+            .agent-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .img-container {
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- THANH ĐIỀU HƯỚNG ĐỒNG BỘ LOGO VÀ DÒNG CHỮ -->
+    <nav id="nav">
+        <a href="index.html" class="nav-brand">
+            <img src="images/logo.png" alt="Valorant Logo" class="nav-logo-img">
+            <div class="brand-info">
+                <span class="nav-brand-text">VALORANT<span>.DB</span></span>
+                <small class="nav-brand-sub">TACTICAL SHOOTER DATABASE</small>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Trang Chủ</a></li>
+            <li><a href="about.html">Giới Thiệu</a></li>
+            <li class="active"><a href="agents.html">Đặc Vụ</a></li>
+            <li><a href="weapons.html">Vũ Khí</a></li>
+            <li><a href="maps.html">Bản Đồ</a></li>
+        </ul>
+    </nav>
+
+    <!-- BANNER MỞ ĐẦU -->
+    <header class="agents-hero">
+        <span class="hero-tag">Valorant Protocol Registry</span>
+        <h1>Hồ Sơ 30 Đặc Vụ</h1>
+        <p>Khám phá hệ thống nhân vật với các phong cách chiến đấu riêng biệt: Duelist mở giao tranh, Initiator do thám, Controller kiến tạo lãnh địa và Sentinel phòng thủ thành trì.</p>
+        
+        <div class="search-wrapper">
+            <input type="text" id="agentSearch" class="search-box" placeholder="🔍 Nhập tên Đặc vụ (Jett, Omen, Hush, Waylay...)...">
+        </div>
+
+        <div class="filter-container">
+            <button class="filter-btn active" onclick="filterByRole('all', this)">Tất cả (30)</button>
+            <button class="filter-btn" onclick="filterByRole('duelist', this)">Duelist (9)</button>
+            <button class="filter-btn" onclick="filterByRole('initiator', this)">Initiator (7)</button>
+            <button class="filter-btn" onclick="filterByRole('controller', this)">Controller (7)</button>
+            <button class="filter-btn" onclick="filterByRole('sentinel', this)">Sentinel (7)</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <p id="noResultMsg" class="no-result">Không tìm thấy Đặc vụ nào khớp với từ khóa!</p>
+
+        <!-- ================= 1. NHÓM DUELIST (9 ĐẶC VỤ) ================= -->
+        <section class="role-group" data-role="duelist">
+            <div class="category-title">
+                <span>1. Duelist &mdash; Tiên Phong Đối Đầu</span>
+                <small>Chuyên trách mở đường và hạ gục đối thủ</small>
+            </div>
+            <div class="agent-grid">
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=hush">
+                        <div class="img-container"><img src="agents/hush.jpg" alt="Hush" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=hush" class="agent-name-link">Hush</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Hush</h4>
+                        <ul>
+                            <li><strong>[Nội tại] Telekinesis:</strong> Nhặt súng/Spike từ xa</li>
+                            <li><strong>[C] Flow:</strong> Mỏ neo ngoại cảm lướt tới</li>
+                            <li><strong>[Q] Flashbulb:</strong> Cầu mù bẻ lái theo tâm ngắm</li>
+                            <li><strong>[E] Displacement:</strong> Hút gom và gây choáng địch</li>
+                            <li><strong>[X] Suspension:</strong> Nhấc bổng đối phương lên trời</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=iso">
+                        <div class="img-container"><img src="agents/iso.jpg" alt="Iso" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=iso" class="agent-name-link">Iso</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Iso</h4>
+                        <ul>
+                            <li><strong>[C] Contingency:</strong> Tường chắn đạn di động</li>
+                            <li><strong>[Q] Undercut:</strong> Tia xuyên tường gây Suy Yếu</li>
+                            <li><strong>[E] Double Tap:</strong> Tạo khiên hấp thụ sát thương</li>
+                            <li><strong>[X] Kill Contract:</strong> Đấu trường sinh tử 1v1</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=jett">
+                        <div class="img-container"><img src="agents/jett.jpg" alt="Jett" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=jett" class="agent-name-link">Jett</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Jett</h4>
+                        <ul>
+                            <li><strong>[C] Cloudburst:</strong> Cầu sương mù che góc</li>
+                            <li><strong>[Q] Updraft:</strong> Đẩy gió phóng vọt lên cao</li>
+                            <li><strong>[E] Tailwind:</strong> Lướt gió tốc độ phản xạ</li>
+                            <li><strong>[X] Blade Storm:</strong> Bộ phi dao tiêu diệt lập tức</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=neon">
+                        <div class="img-container"><img src="agents/neon.jpg" alt="Neon" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=neon" class="agent-name-link">Neon</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Neon</h4>
+                        <ul>
+                            <li><strong>[C] Fast Lane:</strong> Dựng 2 đường tường tĩnh điện</li>
+                            <li><strong>[Q] Relay Bolt:</strong> Tia điện nảy làm choáng</li>
+                            <li><strong>[E] High Gear:</strong> Nước rút & trượt điện áp sát</li>
+                            <li><strong>[X] Overdrive:</strong> Phóng tia sét liên thanh</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=phoenix">
+                        <div class="img-container"><img src="agents/phoenix.jpg" alt="Phoenix" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=phoenix" class="agent-name-link">Phoenix</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Phoenix</h4>
+                        <ul>
+                            <li><strong>[C] Blaze:</strong> Tường lửa che mắt & hồi máu</li>
+                            <li><strong>[Q] Curveball:</strong> Cầu lửa bẻ góc làm mù</li>
+                            <li><strong>[E] Hot Hands:</strong> Ném cầu lửa đốt góc</li>
+                            <li><strong>[X] Run It Back:</strong> Đánh dấu vị trí hồi sinh</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=raze">
+                        <div class="img-container"><img src="agents/raze.jpg" alt="Raze" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=raze" class="agent-name-link">Raze</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Raze</h4>
+                        <ul>
+                            <li><strong>[C] Boom Bot:</strong> Robot tự động dò tìm nổ</li>
+                            <li><strong>[Q] Blast Pack:</strong> Gói thuốc nổ đẩy bay người</li>
+                            <li><strong>[E] Paint Shells:</strong> Lựu đạn chùm nổ liên hoàn</li>
+                            <li><strong>[X] Showstopper:</strong> Súng phóng tên lửa hủy diệt</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=reyna">
+                        <div class="img-container"><img src="agents/reyna.jpg" alt="Reyna" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=reyna" class="agent-name-link">Reyna</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Reyna</h4>
+                        <ul>
+                            <li><strong>[C] Leer:</strong> Mắt hư không gây cận thị</li>
+                            <li><strong>[Q] Devour:</strong> Nuốt linh hồn hồi máu/giáp</li>
+                            <li><strong>[E] Dismiss:</strong> Hóa hư vô bất khả xâm phạm</li>
+                            <li><strong>[X] Empress:</strong> Cuồng nộ tăng tốc bắn liên tục</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=waylay">
+                        <div class="img-container"><img src="agents/waylay.jpg" alt="Waylay" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=waylay" class="agent-name-link">Waylay</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Waylay</h4>
+                        <ul>
+                            <li><strong>[C] Saturate:</strong> Chùm sáng làm chậm di chuyển</li>
+                            <li><strong>[Q] Lightspeed:</strong> Lướt ánh sáng kép linh hoạt</li>
+                            <li><strong>[E] Refract:</strong> Đặt mốc quay về bất tử</li>
+                            <li><strong>[X] Convergent Paths:</strong> Tăng tốc cản trở diện rộng</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=yoru">
+                        <div class="img-container"><img src="agents/yoru.jpg" alt="Yoru" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=yoru" class="agent-name-link">Yoru</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Yoru</h4>
+                        <ul>
+                            <li><strong>[C] Fakeout:</strong> Phân thân chạy gây mù khi vỡ</li>
+                            <li><strong>[Q] Blindside:</strong> Cầu chớp mù nảy tường</li>
+                            <li><strong>[E] Gatecrash:</strong> Dây neo dịch chuyển bất ngờ</li>
+                            <li><strong>[X] Dimensional Drift:</strong> Tàng hình xuyên không gian</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 2. NHÓM INITIATOR (7 ĐẶC VỤ) ================= -->
+        <section class="role-group" data-role="initiator">
+            <div class="category-title">
+                <span>2. Initiator &mdash; Khởi Tranh Thu Thập Thông Tin</span>
+                <small>Khống chế diện rộng và dò quét vị trí phòng thủ</small>
+            </div>
+            <div class="agent-grid">
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=breach">
+                        <div class="img-container"><img src="agents/breach.jpg" alt="Breach" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=breach" class="agent-name-link">Breach</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Breach</h4>
+                        <ul>
+                            <li><strong>[C] Aftershock:</strong> Xung nhiệt xuyên tường nổ mạnh</li>
+                            <li><strong>[Q] Flashpoint:</strong> Chớp mù nổ xuyên địa hình</li>
+                            <li><strong>[E] Fault Line:</strong> Rung chấn đường thẳng gây choáng</li>
+                            <li><strong>[X] Rolling Thunder:</strong> Địa chấn diện rộng hất tung</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=fade">
+                        <div class="img-container"><img src="agents/fade.jpg" alt="Fade" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=fade" class="agent-name-link">Fade</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Fade</h4>
+                        <ul>
+                            <li><strong>[C] Prowler:</strong> Quái vật bóng đêm gây mù</li>
+                            <li><strong>[Q] Seize:</strong> Cầu mực giam cầm và rút máu</li>
+                            <li><strong>[E] Haunt:</strong> Mắt ác mộng quét dấu chân</li>
+                            <li><strong>[X] Nightfall:</strong> Sóng bóng đêm gây điếc & lộ vết</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=gekko">
+                        <div class="img-container"><img src="agents/gekko.jpg" alt="Gekko" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=gekko" class="agent-name-link">Gekko</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Gekko</h4>
+                        <ul>
+                            <li><strong>[C] Mosh Pit:</strong> Vùng chất nhờn nổ sát thương lớn</li>
+                            <li><strong>[Q] Wingman:</strong> Tự động dò đặt hoặc gỡ Spike</li>
+                            <li><strong>[E] Dizzy:</strong> Bắn tia plasma làm mù kẻ địch</li>
+                            <li><strong>[X] Thrash:</strong> Điều khiển sinh vật giam giữ địch</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=kayo">
+                        <div class="img-container"><img src="agents/kayo.jpg" alt="KAY/O" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=kayo" class="agent-name-link">KAY/O</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của KAY/O</h4>
+                        <ul>
+                            <li><strong>[C] FRAG/ment:</strong> Lựu đạn nổ theo đợt sát thương</li>
+                            <li><strong>[Q] FLASH/drive:</strong> Lựu đạn chớp mù điểm hẹn</li>
+                            <li><strong>[E] ZERO/point:</strong> Dao triệt tiêu vô hiệu hóa chiêu</li>
+                            <li><strong>[X] NULL/cmd:</strong> Quá tải phát xung khóa kỹ năng</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=skye">
+                        <div class="img-container"><img src="agents/skye.jpg" alt="Skye" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=skye" class="agent-name-link">Skye</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Skye</h4>
+                        <ul>
+                            <li><strong>[C] Regrowth:</strong> Hồi máu cho toàn bộ đồng đội</li>
+                            <li><strong>[Q] Trailblazer:</strong> Lái linh thú Tasmanian gây choáng</li>
+                            <li><strong>[E] Guiding Light:</strong> Điều khiển chim ưng kích mù</li>
+                            <li><strong>[X] Seekers:</strong> Thả 3 tinh linh săn lùng kẻ địch</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=sova">
+                        <div class="img-container"><img src="agents/sova.jpg" alt="Sova" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=sova" class="agent-name-link">Sova</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Sova</h4>
+                        <ul>
+                            <li><strong>[C] Owl Drone:</strong> Máy bay do thám bắn phi tiêu</li>
+                            <li><strong>[Q] Shock Bolt:</strong> Tên điện nảy sát thương</li>
+                            <li><strong>[E] Recon Bolt:</strong> Mũi tên quét lộ diện vị trí</li>
+                            <li><strong>[X] Hunter's Fury:</strong> Ba luồng năng lượng xuyên map</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=tejo">
+                        <div class="img-container"><img src="agents/tejo.jpg" alt="Tejo" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=tejo" class="agent-name-link">Tejo</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Tejo</h4>
+                        <ul>
+                            <li><strong>[C] Stealth Drone:</strong> Thiết bị bay tàng hình quét câm</li>
+                            <li><strong>[Q] Special Delivery:</strong> Lựu đạn chấn động dính tường</li>
+                            <li><strong>[E] Guided Salvo:</strong> Tên lửa dẫn đường nổ liên hoàn</li>
+                            <li><strong>[X] Armageddon:</strong> Không kích rải thảm bom huỷ diệt</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 3. NHÓM CONTROLLER (7 ĐẶC VỤ) ================= -->
+        <section class="role-group" data-role="controller">
+            <div class="category-title">
+                <span>3. Controller &mdash; Kiểm Soát Chiến Trường</span>
+                <small>Che chắn tầm nhìn và thao túng không gian giao tranh</small>
+            </div>
+            <div class="agent-grid">
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=astra">
+                        <div class="img-container"><img src="agents/astra.jpg" alt="Astra" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=astra" class="agent-name-link">Astra</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Astra</h4>
+                        <ul>
+                            <li><strong>[C] Gravity Well:</strong> Hố đen hút và gây Suy Yếu</li>
+                            <li><strong>[Q] Nova Pulse:</strong> Xung sao kích nổ làm choáng</li>
+                            <li><strong>[E] Nebula:</strong> Bung quả cầu tinh vân che mắt</li>
+                            <li><strong>[X] Cosmic Divide:</strong> Vách ngăn vũ trụ chặn mọi viên đạn</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=brimstone">
+                        <div class="img-container"><img src="agents/brimstone.jpg" alt="Brimstone" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=brimstone" class="agent-name-link">Brimstone</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Brimstone</h4>
+                        <ul>
+                            <li><strong>[C] Stim Beacon:</strong> Trạm tiếp tế tăng tốc chiến đấu</li>
+                            <li><strong>[Q] Incendiary:</strong> Súng phóng lựu đạn lửa đốt góc</li>
+                            <li><strong>[E] Sky Smoke:</strong> Thả 3 quả khói vệ tinh tức thì</li>
+                            <li><strong>[X] Orbital Strike:</strong> Laser quỹ đạo hủy diệt khu vực</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=clove">
+                        <div class="img-container"><img src="agents/clove.jpg" alt="Clove" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=clove" class="agent-name-link">Clove</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Clove</h4>
+                        <ul>
+                            <li><strong>[C] Pick-Me-Up:</strong> Hấp thu sinh lực tăng tốc & máu</li>
+                            <li><strong>[Q] Meddle:</strong> Bụi tinh chất gây tụt máu tức thì</li>
+                            <li><strong>[E] Ruse:</strong> Thả khói ngay cả sau khi đã nằm xuống</li>
+                            <li><strong>[X] Not Dead Yet:</strong> Tự hồi sinh quay lại chiến trường</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=harbor">
+                        <div class="img-container"><img src="agents/harbor.jpg" alt="Harbor" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=harbor" class="agent-name-link">Harbor</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Harbor</h4>
+                        <ul>
+                            <li><strong>[C] Cascade:</strong> Đẩy con sóng nước tiến xuyên tường</li>
+                            <li><strong>[Q] Cove:</strong> Khiên cầu nước chống đạn bảo vệ</li>
+                            <li><strong>[E] High Tide:</strong> Uốn lượn tường nước dài chia cắt</li>
+                            <li><strong>[X] Reckoning:</strong> Triệu hồi mạch phun làm choáng</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=miks">
+                        <div class="img-container"><img src="agents/miks.jpg" alt="Miks" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=miks" class="agent-name-link">Miks</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Miks</h4>
+                        <ul>
+                            <li><strong>[C] M-Pulse:</strong> Sóng âm làm choáng hoặc hồi máu</li>
+                            <li><strong>[Q] Harmonize:</strong> Đồng bộ cường hóa đồng đội</li>
+                            <li><strong>[E] Waveform:</strong> Cầu khói sóng âm dày đặc</li>
+                            <li><strong>[X] Bassquake:</strong> Siêu trầm đẩy lùi và gây điếc</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=omen">
+                        <div class="img-container"><img src="agents/omen.jpg" alt="Omen" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=omen" class="agent-name-link">Omen</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Omen</h4>
+                        <ul>
+                            <li><strong>[C] Shrouded Step:</strong> Dịch chuyển ngắn trong bóng tối</li>
+                            <li><strong>[Q] Paranoia:</strong> Quái ảnh làm mù điếc xuyên tường</li>
+                            <li><strong>[E] Dark Cover:</strong> Khói bóng đêm tái sử dụng tầm xa</li>
+                            <li><strong>[X] From the Shadows:</strong> Dịch chuyển toàn bản đồ</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=viper">
+                        <div class="img-container"><img src="agents/viper.jpg" alt="Viper" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=viper" class="agent-name-link">Viper</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Viper</h4>
+                        <ul>
+                            <li><strong>[C] Snake Bite:</strong> Phun vũng axit gây Suy Yếu</li>
+                            <li><strong>[Q] Poison Cloud:</strong> Thiết bị phun khói độc tiêu hao</li>
+                            <li><strong>[E] Toxic Screen:</strong> Dựng bức tường khói hóa chất</li>
+                            <li><strong>[X] Viper's Pit:</strong> Hang ổ độc làm tụt máu tối đa</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 4. NHÓM SENTINEL (7 ĐẶC VỤ) ================= -->
+        <section class="role-group" data-role="sentinel">
+            <div class="category-title">
+                <span>4. Sentinel &mdash; Hộ Vệ Trấn Giữ Khu Vực</span>
+                <small>Bẫy khóa sườn và thiết lập công sự bất khả xâm phạm</small>
+            </div>
+            <div class="agent-grid">
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=chamber">
+                        <div class="img-container"><img src="agents/chamber.jpg" alt="Chamber" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=chamber" class="agent-name-link">Chamber</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Chamber</h4>
+                        <ul>
+                            <li><strong>[C] Trademark:</strong> Bẫy quét tạo vùng làm chậm</li>
+                            <li><strong>[Q] Headhunter:</strong> Súng lục hạng nặng có ống ngắm</li>
+                            <li><strong>[E] Rendezvous:</strong> Mỏ neo dịch chuyển an toàn</li>
+                            <li><strong>[X] Tour De Force:</strong> Súng ngắm tối thượng một viên hạ</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=cypher">
+                        <div class="img-container"><img src="agents/cypher.jpg" alt="Cypher" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=cypher" class="agent-name-link">Cypher</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Cypher</h4>
+                        <ul>
+                            <li><strong>[C] Trapwire:</strong> Bẫy dây tàng hình trói chân</li>
+                            <li><strong>[Q] Cyber Cage:</strong> Lồng khói cảnh báo âm thanh</li>
+                            <li><strong>[E] Spycam:</strong> Máy quay do thám bắn phi tiêu</li>
+                            <li><strong>[X] Neural Theft:</strong> Lộ diện toàn bộ kẻ địch còn sống</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=deadlock">
+                        <div class="img-container"><img src="agents/deadlock.jpg" alt="Deadlock" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=deadlock" class="agent-name-link">Deadlock</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Deadlock</h4>
+                        <ul>
+                            <li><strong>[C] GravNet:</strong> Lưới trọng lực ép địch cúi xuống</li>
+                            <li><strong>[Q] Sonic Sensor:</strong> Cảm biến tiếng động gây choáng</li>
+                            <li><strong>[E] Barrier Mesh:</strong> Đĩa dựng lưới chắn đường chữ X</li>
+                            <li><strong>[X] Annihilation:</strong> Xung kén nano bắt giữ kéo tử hình</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=killjoy">
+                        <div class="img-container"><img src="agents/killjoy.jpg" alt="Killjoy" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=killjoy" class="agent-name-link">Killjoy</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Killjoy</h4>
+                        <ul>
+                            <li><strong>[C] Nanoswarm:</strong> Bọ nano tàng hình đốt máu</li>
+                            <li><strong>[Q] Alarmbot:</strong> Robot săn lùng gây Suy Yếu</li>
+                            <li><strong>[E] Turret:</strong> Ụ súng tự động canh góc 180 độ</li>
+                            <li><strong>[X] Lockdown:</strong> Thiết bị phong tỏa giam cầm cả site</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=sage">
+                        <div class="img-container"><img src="agents/sage.jpg" alt="Sage" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=sage" class="agent-name-link">Sage</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Sage</h4>
+                        <ul>
+                            <li><strong>[C] Barrier Orb:</strong> Dựng tường băng kiên cố chặn đường</li>
+                            <li><strong>[Q] Slow Orb:</strong> Cầu băng làm chậm bước tiến</li>
+                            <li><strong>[E] Healing Orb:</strong> Hồi máu cho bản thân & đồng đội</li>
+                            <li><strong>[X] Resurrection:</strong> Hồi sinh đồng đội đã ngã xuống</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=veto">
+                        <div class="img-container"><img src="agents/veto.jpg" alt="Veto" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=veto" class="agent-name-link">Veto</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Veto</h4>
+                        <ul>
+                            <li><strong>[C] Crosscut:</strong> Điểm neo lốc xoáy dịch chuyển</li>
+                            <li><strong>[Q] Chokehold:</strong> Bẫy chất nhờn giữ chân & gây điếc</li>
+                            <li><strong>[E] Interceptor:</strong> Phá hủy kỹ năng ném của kẻ địch</li>
+                            <li><strong>[X] Evolution:</strong> Đột biến miễn nhiễm mọi hiệu ứng</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <a href="agent-detail.html?id=vyse">
+                        <div class="img-container"><img src="agents/vyse.jpg" alt="Vyse" class="agent-img"></div>
+                    </a>
+                    <div class="name-box">
+                        <a href="agent-detail.html?id=vyse" class="agent-name-link">Vyse</a>
+                        <span class="card-view-icon">&rarr;</span>
+                    </div>
+                    <div class="mini-popup">
+                        <h4>Kỹ năng của Vyse</h4>
+                        <ul>
+                            <li><strong>[C] Razorvine:</strong> Bụi gai kim loại làm chậm và sát thương</li>
+                            <li><strong>[Q] Shear:</strong> Bẫy tường ẩn cô lập kẻ địch</li>
+                            <li><strong>[E] Arc Rose:</strong> Hoa hồng kim loại gây mù xuyên tường</li>
+                            <li><strong>[X] Steel Garden:</strong> Gai kim loại làm kẹt súng chính</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Bài tập thực hành môn Lập Trình Web &bull; Valorant Protocol Tactical Wiki</p>
+    </footer>
+
+    <!-- JAVASCRIPT LỌC VAI TRÒ VÀ TÌM KIẾM -->
+    <script>
+        const searchInput = document.getElementById('agentSearch');
+        const roleGroups = document.querySelectorAll('.role-group');
+        const noResultMsg = document.getElementById('noResultMsg');
+        let currentRoleFilter = 'all';
+
+        function filterByRole(role, btnElement) {
+            currentRoleFilter = role;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            if (btnElement) btnElement.classList.add('active');
+            applyCombinedFilters();
+        }
+
+        function applyCombinedFilters() {
+            const query = searchInput.value.toLowerCase().trim();
+            let totalVisibleCards = 0;
+
+            roleGroups.forEach(group => {
+                const groupRole = group.getAttribute('data-role');
+                const isRoleMatched = (currentRoleFilter === 'all' || currentRoleFilter === groupRole);
+                const cards = group.querySelectorAll('.agent-card');
+                let groupMatches = 0;
+
+                cards.forEach(card => {
+                    const agentName = card.querySelector('.agent-name-link').textContent.toLowerCase();
+                    const isNameMatched = agentName.includes(query);
+
+                    if (isRoleMatched && isNameMatched) {
+                        card.style.display = '';
+                        groupMatches++;
+                        totalVisibleCards++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                group.style.display = (groupMatches > 0) ? '' : 'none';
+            });
+
+            noResultMsg.style.display = (totalVisibleCards === 0) ? 'block' : 'none';
+        }
+
+        searchInput.addEventListener('input', applyCombinedFilters);
+    </script>
+</body>
+</html>

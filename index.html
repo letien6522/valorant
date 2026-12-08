@@ -1,0 +1,409 @@
+<!DOCTYPE HTML>
+<html lang="vi">
+	<head>
+		<title>Valorant Wiki - Tactical Shooter Database</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+
+		<link rel="icon" type="image/png" href="images/logo.png">
+
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700;900&family=Rajdhani:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
+
+		<style>
+			:root {
+				--bg-main: #0f1923;
+				--bg-card: #162029;
+				--bg-header: #1f2731;
+				--accent-red: #ff4655;
+				--accent-glow: rgba(255, 70, 85, 0.45);
+				--text-light: #ece8e1;
+				--text-dim: #9aa4af;
+				--border-color: #283442;
+				--font-title: 'Oswald', sans-serif;
+				--font-sub: 'Rajdhani', sans-serif;
+				--font-body: 'Roboto', sans-serif;
+			}
+
+			* { box-sizing: border-box; }
+
+			::-webkit-scrollbar {
+				width: 10px;
+			}
+			::-webkit-scrollbar-track {
+				background: #0b1117;
+			}
+			::-webkit-scrollbar-thumb {
+				background: #283442;
+				border-radius: 5px;
+				border: 2px solid #0b1117;
+			}
+			::-webkit-scrollbar-thumb:hover {
+				background: var(--accent-red);
+				box-shadow: 0 0 10px var(--accent-glow);
+			}
+
+			body, html {
+				margin: 0; padding: 0;
+				background-color: var(--bg-main);
+				color: var(--text-light);
+				font-family: var(--font-body);
+				scroll-behavior: smooth;
+			}
+
+			h1, h2, h3, .logo, .btn-explore, .btn-card, .btn-about-link {
+				font-family: var(--font-title);
+				text-transform: uppercase;
+				letter-spacing: 1.5px;
+			}
+
+			a { color: var(--text-light); text-decoration: none; transition: 0.25s ease; }
+			a:hover { color: var(--accent-red); }
+
+			#intro {
+					    position: relative;
+					    height: 100vh; min-height: 550px;
+					    background: linear-gradient(180deg, rgba(15, 25, 35, 0.45) 0%, rgba(15, 25, 35, 0.95) 100%),
+					                url('images/bg.jpg') center/cover no-repeat;
+					    background-attachment: fixed;
+					    display: flex; flex-direction: column; align-items: center; justify-content: center;
+					    text-align: center; padding: 0 20px;
+					}
+			#intro h1 {
+				font-size: clamp(42px, 7vw, 84px);
+				font-weight: 900; letter-spacing: 6px;
+				margin: 0 0 10px 0; color: #fff;
+				text-shadow: 0 4px 20px rgba(0,0,0,0.85);
+			}
+			#intro p {
+				font-family: var(--font-sub);
+				font-size: clamp(16px, 2.2vw, 22px);
+				font-weight: 600;
+				color: var(--text-dim);
+				max-width: 680px; line-height: 1.6; margin: 0 0 35px 0;
+			}
+			.btn-explore {
+				display: inline-block; background-color: var(--accent-red);
+				color: #fff !important; font-size: 16px; padding: 16px 38px;
+				border-radius: 4px; border: 2px solid var(--accent-red);
+				box-shadow: 0 4px 18px rgba(255, 70, 85, 0.45);
+			}
+			.btn-explore:hover {
+				background-color: transparent; color: var(--accent-red) !important;
+				transform: translateY(-3px);
+			}
+
+			#header {
+				background-color: var(--bg-header); padding: 16px 20px;
+				text-align: center; border-bottom: 2px solid var(--accent-red);
+			}
+			#header .logo { font-size: 22px; font-weight: 900; letter-spacing: 3px; }
+
+			#nav {
+				background-color: #141b22;
+				padding: 0 24px;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				border-bottom: 1px solid var(--border-color);
+				position: sticky; top: 0; z-index: 1000;
+				height: 62px;
+			}
+
+			.nav-brand {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				text-decoration: none;
+			}
+			.nav-logo-img {
+				height: 36px;
+				width: auto;
+				max-width: 120px;
+				object-fit: contain;
+				display: block;
+				transition: transform 0.25s ease;
+			}
+			.nav-brand:hover .nav-logo-img {
+				transform: scale(1.08);
+			}
+			.brand-info {
+				display: flex;
+				flex-direction: column;
+			}
+			.nav-brand-text {
+				font-family: var(--font-title);
+				font-size: 20px;
+				font-weight: 900;
+				letter-spacing: 1.5px;
+				color: #fff;
+				line-height: 1;
+			}
+			.nav-brand-text span {
+				color: var(--accent-red);
+			}
+			.nav-brand-sub {
+				font-family: var(--font-sub);
+				font-size: 10px;
+				letter-spacing: 1.5px;
+				color: var(--text-dim);
+				margin-top: 3px;
+			}
+
+			.nav-links { display: flex; list-style: none; margin: 0; padding: 0; gap: 24px; }
+			.nav-links li a {
+				font-family: var(--font-sub); font-size: 16px; font-weight: 700;
+				letter-spacing: 2px; text-transform: uppercase; padding: 6px 4px;
+				display: block;
+			}
+			.nav-links li.active a { color: var(--accent-red); border-bottom: 2px solid var(--accent-red); }
+
+			#main { width: 90%; max-width: 1200px; margin: 40px auto; }
+
+			.featured-post {
+				background-color: var(--bg-card); border: 1px solid var(--border-color);
+				border-top: 5px solid var(--accent-red); border-radius: 6px;
+				padding: 35px; margin-bottom: 35px; display: flex; gap: 35px;
+				align-items: center; flex-wrap: wrap;
+			}
+			.featured-img-box {
+				flex: 1 1 450px; height: 320px; overflow: hidden;
+				border-radius: 4px; background: #000;
+			}
+			.featured-img-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.4s ease; }
+			.featured-post:hover .featured-img-box img { transform: scale(1.04); }
+			.featured-text { flex: 1 1 420px; }
+			.post-tag {
+				display: inline-block; background-color: rgba(255, 70, 85, 0.15);
+				color: var(--accent-red); border: 1px solid var(--accent-red);
+				font-family: var(--font-sub); font-size: 13px; font-weight: 700;
+				padding: 4px 10px; border-radius: 3px; text-transform: uppercase;
+				margin-bottom: 12px;
+			}
+			.featured-text h2 { margin: 0 0 15px 0; font-size: 36px; }
+			.featured-text p { color: var(--text-dim); line-height: 1.7; margin-bottom: 22px; font-size: 15px; }
+
+			.game-summary-box {
+				background-color: var(--bg-card);
+				border: 1px solid var(--border-color);
+				border-left: 5px solid var(--accent-red);
+				border-radius: 6px;
+				padding: 30px;
+				margin-bottom: 45px;
+			}
+			.game-summary-box h2 {
+				margin: 10px 0 14px 0;
+				font-size: 26px;
+			}
+			.game-summary-box p {
+				color: var(--text-dim);
+				line-height: 1.7;
+				font-size: 15px;
+				margin: 0 0 20px 0;
+			}
+			.summary-features {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 18px;
+				margin-bottom: 24px;
+			}
+			.summary-item {
+				background-color: var(--bg-main);
+				border: 1px solid var(--border-color);
+				padding: 16px;
+				border-radius: 4px;
+			}
+			.summary-item h4 {
+				margin: 0 0 8px 0;
+				color: var(--accent-red);
+				font-family: var(--font-title);
+				font-size: 16px;
+				letter-spacing: 1px;
+				text-transform: uppercase;
+			}
+			.summary-item p {
+				margin: 0;
+				font-size: 13px;
+				color: var(--text-dim);
+				line-height: 1.5;
+			}
+			.btn-about-link {
+				display: inline-block;
+				background-color: var(--accent-red);
+				color: #fff !important;
+				font-size: 14px;
+				padding: 12px 24px;
+				border-radius: 4px;
+				border: 1px solid var(--accent-red);
+				transition: 0.2s ease;
+			}
+			.btn-about-link:hover {
+				background-color: transparent;
+				color: var(--accent-red) !important;
+			}
+
+			.section-heading {
+				border-left: 5px solid var(--accent-red); padding-left: 14px;
+				margin: 45px 0 25px 0; font-size: 26px;
+			}
+			.wiki-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 45px; }
+			.wiki-card {
+				background-color: var(--bg-card); border: 1px solid var(--border-color);
+				border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;
+				transition: 0.25s ease;
+			}
+			.wiki-card:hover { border-color: var(--accent-red); transform: translateY(-6px); }
+			.card-img { width: 100%; height: 210px; object-fit: cover; display: block; }
+			.card-body { padding: 22px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+			.card-body h3 { margin: 0 0 8px 0; font-size: 22px; }
+			.card-body p { color: var(--text-dim); font-size: 14px; line-height: 1.6; margin: 0 0 20px 0; }
+
+			.btn-card {
+				display: inline-block; text-align: center; background-color: var(--bg-header);
+				border: 1px solid var(--accent-red); color: var(--text-light);
+				font-size: 14px; padding: 12px 18px; border-radius: 4px; transition: 0.2s ease;
+			}
+			.btn-card:hover { background-color: var(--accent-red); color: #fff; }
+
+			#footer {
+				background-color: var(--bg-header); padding: 35px 20px;
+				text-align: center; border-top: 1px solid var(--border-color);
+				font-size: 14px; color: var(--text-dim);
+			}
+
+			@media (max-width: 900px) {
+				.wiki-grid { grid-template-columns: repeat(2, 1fr); }
+				.summary-features { grid-template-columns: 1fr; }
+			}
+			@media (max-width: 700px) {
+				#nav {
+					flex-direction: column;
+					height: auto;
+					padding: 12px 10px;
+					gap: 12px;
+				}
+				.wiki-grid { grid-template-columns: 1fr; }
+				.featured-post { padding: 20px; gap: 20px; }
+				.featured-img-box { height: 220px; flex: 1 1 100%; }
+				.nav-links { gap: 14px; flex-wrap: wrap; justify-content: center; }
+				.nav-links li a { font-size: 13px; }
+			}
+		</style>
+	</head>
+	<body>
+
+		<div id="intro">
+			<h1>Valorant Wiki</h1>
+			<p>Cổng tra cứu hệ thống chiến thuật 5v5: Hồ sơ toàn bộ 30 Đặc vụ, 19 loại vũ khí cùng hệ thống 13 bản đồ thi đấu.</p>
+			<a href="#main" class="btn-explore">Khám Phá Ngay &darr;</a>
+		</div>
+
+		<header id="header">
+			<a href="index.html" class="logo">Tactical Shooter Database</a>
+		</header>
+
+		<nav id="nav">
+			<a href="index.html" class="nav-brand">
+				<img src="images/logo.png" alt="Valorant Logo" class="nav-logo-img">
+				<div class="brand-info">
+					<span class="nav-brand-text">VALORANT<span>.DB</span></span>
+					<small class="nav-brand-sub">TACTICAL SHOOTER DATABASE</small>
+				</div>
+			</a>
+
+			<ul class="nav-links">
+				<li class="active"><a href="index.html">Trang Chủ</a></li>
+				<li><a href="about.html">Giới Thiệu</a></li>
+				<li><a href="agents.html">Đặc Vụ</a></li>
+				<li><a href="weapons.html">Vũ Khí</a></li>
+				<li><a href="maps.html">Bản Đồ</a></li>
+			</ul>
+		</nav>
+
+		<div id="main">
+			<article class="featured-post">
+				<div class="featured-img-box">
+					<img src="images/pic01.jpg" onerror="this.src='agents/hush.jpg';" alt="Tiêu điểm đặc vụ" />
+				</div>
+				<div class="featured-text">
+					<span class="post-tag">Đặc Vụ Tiêu Điểm</span>
+					<h2>Hush &mdash; Kẻ Thao Túng Ngoại Cảm</h2>
+					<p>Sở hữu siêu năng lực ngoại cảm Telekinesis đến từ Quảng Đông, Hush có khả năng bẻ lái quỹ đạo đạn chớp mù ngay giữa không trung và nhấc bổng toàn bộ đối thủ khỏi vị trí kê góc.</p>
+					<a href="agent-detail.html?id=hush" class="btn-card">Xem Hồ Sơ & Video Kỹ Năng &rarr;</a>
+				</div>
+			</article>
+
+			<section class="game-summary-box">
+				<span class="post-tag">Tổng Quan Trò Chơi</span>
+				<h2>Valorant &mdash; Đấu Trường Bắn Súng Chiến Thuật 5v5</h2>
+				<p>
+					<strong>Valorant</strong> là tựa game bắn súng góc nhìn thứ nhất (FPS) chiến thuật miễn phí được phát triển và phát hành bởi <strong>Riot Games</strong>. Mỗi ván đấu đưa người chơi vào cuộc đối đầu 5v5 kịch tính giữa hai phe Tấn Công và Phòng Thủ, nơi phản xạ đấu súng headshot chuẩn xác kết hợp hài hòa với bộ chiêu thức độc nhất của từng Đặc vụ.
+				</p>
+				<div class="summary-features">
+					<div class="summary-item">
+						<h4>Đấu Súng Chuẩn Xác</h4>
+						<p>Đòi hỏi kỹ năng ghìm tâm súng, căn góc kê và những phát bắn quyết định bằng cơ chế súng đạn chân thực.</p>
+					</div>
+					<div class="summary-item">
+						<h4>Bộ Kỹ Năng Chiến Thuật</h4>
+						<p>Hơn 30 Đặc vụ chia làm 4 vai trò (Duelist, Initiator, Controller, Sentinel) phối hợp nhịp nhàng.</p>
+					</div>
+					<div class="summary-item">
+						<h4>Cơ Chế Đặt Spike</h4>
+						<p>Tranh đoạt các Site bom chiến lược, tích lũy tiền Creds mua trang bị qua 24 vòng thi đấu căng thẳng.</p>
+					</div>
+				</div>
+				<a href="about.html" class="btn-about-link">Tìm Hiểu Toàn Diện Về Game & Cấu Hình PC &rarr;</a>
+			</section>
+
+			<h2 class="section-heading">Cơ Sở Dữ Liệu Thi Đấu</h2>
+			<div class="wiki-grid">
+				<div class="wiki-card">
+					<img src="images/pic02.jpg" onerror="this.src='agents/jett.jpg';" alt="Đặc vụ" class="card-img" />
+					<div class="card-body">
+						<div>
+							<h3>Hồ Sơ 30 Đặc Vụ</h3>
+							<p>Phân loại 4 nhóm vai trò Duelist, Initiator, Controller, Sentinel kèm bộ kỹ năng và video tác chiến thực tế.</p>
+						</div>
+						<a href="agents.html" class="btn-card">Tra Cứu Đặc Vụ</a>
+					</div>
+				</div>
+
+				<div class="wiki-card">
+					<img src="images/pic03.jpg" onerror="this.src='weapons/VANDAL.jpg';" alt="Kho vũ khí" class="card-img" />
+					<div class="card-body">
+						<div>
+							<h3>Kho 19 Vũ Khí</h3>
+							<p>Thông số băng đạn, độ giật và biểu đồ sát thương chi tiết Head - Body - Leg của từng khẩu súng theo khoảng cách.</p>
+						</div>
+						<a href="weapons.html" class="btn-card">Tra Cứu Vũ Khí</a>
+					</div>
+				</div>
+
+				<div class="wiki-card">
+					<img src="images/pic04.jpg" onerror="this.src='maps/summit.jpg';" alt="Hệ thống bản đồ" class="card-img" />
+					<div class="card-body">
+						<div>
+							<h3>Hệ Thống 13 Bản Đồ</h3>
+							<p>Chi tiết các vị trí đặt Spike, cơ chế cửa cơ học, dây trượt zipline và mẹo di chuyển từ Summit, Corrode đến Haven.</p>
+						</div>
+						<a href="maps.html" class="btn-card">Tra Cứu Bản Đồ</a>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<footer id="footer">
+			<p>Bài tập thực hành môn Lập Trình Web &bull; Chủ đề Valorant Tactical Wiki</p>
+			<p style="font-size: 12px; opacity: 0.7;">Valorant Tactical Database &bull; Thiết kế và tối ưu trải nghiệm đa nền tảng</p>
+		</footer>
+
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/browser.min.js"></script>
+		<script src="assets/js/breakpoints.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<script src="assets/js/main.js"></script>
+	</body>
+</html>
